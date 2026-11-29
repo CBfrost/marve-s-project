@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none">
+  <defs>
+    <pattern id="farm-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#1B5E3B" stroke-width="0.5" stroke-opacity="0.08"/>
+      <circle cx="80" cy="80" r="1.5" fill="#1B5E3B" fill-opacity="0.15"/>
+    </pattern>
+    <linearGradient id="route-fade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B5E3B" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#D97706" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1B5E3B" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#farm-grid)"/>
+  <!-- Topographic Route Contours -->
+  <path d="M-100 200 C 150 150, 250 350, 500 250 C 700 170, 850 400, 950 350" stroke="url(#route-fade)" stroke-width="2" fill="none"/>
+  <path d="M-50 350 C 200 300, 300 500, 550 420 C 750 350, 800 600, 950 550" stroke="url(#route-fade)" stroke-width="1.5" fill="none"/>
+  <path d="M-80 500 C 120 480, 280 650, 520 580 C 720 520, 820 720, 950 680" stroke="url(#route-fade)" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
+  <!-- Network Hub Nodes -->
+  <circle cx="250" cy="350" r="4" fill="#1B5E3B" fill-opacity="0.25"/>
+  <circle cx="500" cy="250" r="5" fill="#D97706" fill-opacity="0.3"/>
+  <circle cx="550" cy="420" r="4" fill="#1B5E3B" fill-opacity="0.2"/>
+  <circle cx="300" cy="500" r="3.5" fill="#D97706" fill-opacity="0.25"/>
+</svg>

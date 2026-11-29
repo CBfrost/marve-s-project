@@ -1,0 +1,22 @@
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & local artifacts
+*.log
+.pytest_cache/
+.agents/
+scratch/
+nul

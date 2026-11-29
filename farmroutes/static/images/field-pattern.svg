@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" fill="none">
+  <defs>
+    <linearGradient id="contour-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B5E3B" stop-opacity="0.03"/>
+      <stop offset="35%" stop-color="#1B5E3B" stop-opacity="0.08"/>
+      <stop offset="70%" stop-color="#D97706" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1B5E3B" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <!-- Field contours -->
+  <path d="M0,100 Q 300,40 600,120 T 1200,80" stroke="url(#contour-grad)" stroke-width="1.5" fill="none"/>
+  <path d="M0,180 Q 350,120 700,200 T 1200,160" stroke="url(#contour-grad)" stroke-width="1.5" fill="none"/>
+  <path d="M0,260 Q 250,220 550,300 T 1200,240" stroke="url(#contour-grad)" stroke-width="2" fill="none"/>
+  <path d="M0,340 Q 400,280 800,380 T 1200,320" stroke="url(#contour-grad)" stroke-width="1.5" fill="none"/>
+  <path d="M0,420 Q 300,380 650,460 T 1200,400" stroke="url(#contour-grad)" stroke-width="1" stroke-dasharray="6 8" fill="none"/>
+  <path d="M0,500 Q 450,440 850,520 T 1200,480" stroke="url(#contour-grad)" stroke-width="1.5" fill="none"/>
+</svg>

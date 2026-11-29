@@ -1,0 +1,1006 @@
+{% extends "base.html" %}
+
+{% block title %}FarmRoutes Tool — Route Optimization & Farmer Dispatch{% endblock %}
+
+{% block nav_links %}
+<a href="/" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Research</a>
+<a href="/#mathematics" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Mathematics</a>
+<a href="/demo" class="nav-link px-3 py-2 text-sm font-medium text-brand-amber bg-brand-amber-tint dark:bg-brand-amber/10 rounded-md transition-colors" aria-current="page">FarmRoutes Tool</a>
+<a href="/#results" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Results</a>
+<a href="/#downloads" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Downloads</a>
+{% endblock %}
+
+{% block mobile_nav_links %}
+<a href="/" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Research</a>
+<a href="/#mathematics" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Mathematics</a>
+<a href="/demo" class="mobile-nav-link block px-3 py-3 text-base font-medium text-brand-amber bg-brand-amber-tint dark:bg-brand-amber/10 rounded-md transition-colors" aria-current="page">FarmRoutes Tool</a>
+<a href="/#results" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Results</a>
+<a href="/#downloads" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Downloads</a>
+{% endblock %}
+
+{% block head_extra %}
+<!-- Preload Leaflet CSS -->
+<link rel="preload" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" as="style">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<div id="demo-screen-shell" class="no-print">
+
+<!-- ============================================================
+     OFFLINE CONNECTIVITY BANNER
+     ============================================================ -->
+<div id="offline-banner" class="hidden fixed top-16 left-0 right-0 z-40 bg-amber-50 dark:bg-amber-950/95 border-b border-amber-300 dark:border-amber-800 shadow-sm" role="status" aria-live="polite">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-100">
+    <div class="flex items-center gap-2">
+      <i data-lucide="wifi-off" class="w-4 h-4 text-brand-amber shrink-0"></i>
+      <span id="offline-banner-text">Connection lost. Your What-If Sandbox changes are saved locally; live solver calls and base map tiles will resume automatically when online.</span>
+    </div>
+    <button id="retry-connection-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand-amber text-white font-semibold hover:opacity-90 transition-opacity min-h-[32px]">
+      <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Retry
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     COMMAND HEADER
+     ============================================================ -->
+<section class="pt-20 pb-5 bg-canvas dark:bg-canvas-dark relative overflow-hidden bg-route-pattern border-b border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <nav class="mb-2" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-xs">
+            <li>
+              <a href="/" class="text-txt-muted dark:text-txt-muted-dark hover:text-brand-green transition-colors inline-flex items-center gap-1">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i> Research Overview
+              </a>
+            </li>
+            <li class="text-txt-muted dark:text-txt-muted-dark">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </li>
+            <li class="text-brand-amber font-medium">Dispatch &amp; Optimization Tool</li>
+          </ol>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-heading font-bold text-2xl sm:text-3xl text-txt-primary dark:text-txt-primary-dark">
+            FarmRoutes Dispatch System
+          </h1>
+          <span id="active-scenario-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green text-xs font-medium">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+            Live Bulawayo Model
+          </span>
+        </div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm mt-1 max-w-2xl">
+          Interactive farm-to-market route optimizer for Umguza, Nyamandlovu, and Esigodini corridors into Bulawayo wholesale markets.
+        </p>
+      </div>
+
+      <!-- Quick Utility Actions -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="open-wizard-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-brand-green text-txt-primary dark:text-txt-primary-dark rounded-lg text-sm font-medium transition-colors min-h-[44px]">
+          <i data-lucide="compass" class="w-4 h-4 text-brand-green"></i>
+          <span>System Guide</span>
+        </button>
+        <button id="toggle-sandbox-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-brand-amber text-txt-primary dark:text-txt-primary-dark rounded-lg text-sm font-medium transition-colors min-h-[44px]">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-amber"></i>
+          <span>What-If Sandbox</span>
+        </button>
+        <button id="print-dispatch-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-sm font-medium transition-colors min-h-[44px] shadow-sm">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Dispatch Receipt</span>
+        </button>
+        <button id="open-shortcuts-btn" type="button" title="Keyboard shortcuts (?)" aria-label="Open keyboard shortcuts" class="inline-flex items-center justify-center p-2.5 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-brand-green text-txt-secondary dark:text-txt-secondary-dark rounded-lg transition-colors min-h-[44px] min-w-[44px]">
+          <i data-lucide="keyboard" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Executive KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+      <div class="kpi-card bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-3.5">
+        <div class="flex items-center justify-between text-xs text-txt-muted dark:text-txt-muted-dark mb-1">
+          <span>Selected Route Cost</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-brand-green"></i>
+        </div>
+        <div id="kpi-optimal-cost" class="font-heading font-bold text-2xl text-txt-primary dark:text-txt-primary-dark font-mono">$2,020</div>
+        <div id="kpi-optimal-sub" class="text-xs text-cost-good font-medium mt-0.5">Matches LP Optimal ($2,020)</div>
+      </div>
+
+      <div class="kpi-card bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-3.5">
+        <div class="flex items-center justify-between text-xs text-txt-muted dark:text-txt-muted-dark mb-1">
+          <span>Savings vs. Habit</span>
+          <i data-lucide="trending-down" class="w-4 h-4 text-cost-good"></i>
+        </div>
+        <div id="kpi-savings" class="font-heading font-bold text-2xl text-cost-good font-mono">$420</div>
+        <div id="kpi-savings-sub" class="text-xs text-txt-secondary dark:text-txt-secondary-dark mt-0.5">17.2% reduction (Target 15%+)</div>
+      </div>
+
+      <div class="kpi-card bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-3.5">
+        <div class="flex items-center justify-between text-xs text-txt-muted dark:text-txt-muted-dark mb-1">
+          <span>Produce Balanced</span>
+          <i data-lucide="scale" class="w-4 h-4 text-brand-amber"></i>
+        </div>
+        <div id="kpi-tonnes" class="font-heading font-bold text-2xl text-txt-primary dark:text-txt-primary-dark font-mono">400t</div>
+        <div id="kpi-balance-sub" class="text-xs text-txt-secondary dark:text-txt-secondary-dark mt-0.5">Supply = Demand (Balanced)</div>
+      </div>
+
+      <div class="kpi-card bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-3.5">
+        <div class="flex items-center justify-between text-xs text-txt-muted dark:text-txt-muted-dark mb-1">
+          <span>Route Efficiency</span>
+          <i data-lucide="compass" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+        </div>
+        <div id="kpi-efficiency" class="font-heading font-bold text-2xl text-txt-primary dark:text-txt-primary-dark font-mono">5 Active</div>
+        <div id="kpi-efficiency-sub" class="text-xs text-txt-secondary dark:text-txt-secondary-dark mt-0.5">Avg -- km/tonne hauled</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRIMARY SPATIAL COMMAND WORKSPACE (SPLIT VIEW)
+     ============================================================ -->
+<section class="py-6 bg-canvas dark:bg-canvas-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT DECK: SCENARIO, METHOD & COST/CAPACITY MATRIX -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- Scenario Selector -->
+        <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-brand-green"></i>
+              1. Operating Scenario
+            </h2>
+            <button id="reset-scenario-btn" type="button" class="hidden text-xs font-medium text-brand-amber hover:underline inline-flex items-center gap-1 min-h-[32px] px-2">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5" role="radiogroup" aria-label="Operating scenario">
+            <div class="scenario-card bg-canvas dark:bg-canvas-dark selected" data-scenario="normal" role="radio" aria-checked="true" tabindex="0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sun" class="w-4 h-4 text-brand-amber shrink-0"></i>
+                  <span class="font-heading font-semibold text-sm text-txt-primary dark:text-txt-primary-dark">Normal (Dry Season)</span>
+                </div>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-brand-green-tint dark:bg-brand-green/20 text-brand-green">PDF Baseline</span>
+              </div>
+              <p class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1">Dry roads, standard tariffs. Optimal $2,020 vs. $2,440 habit.</p>
+            </div>
+
+            <div class="scenario-card bg-canvas dark:bg-canvas-dark" data-scenario="rain" role="radio" aria-checked="false" tabindex="0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="cloud-rain" class="w-4 h-4 text-blue-500 shrink-0"></i>
+                  <span class="font-heading font-semibold text-sm text-txt-primary dark:text-txt-primary-dark">Rain Season</span>
+                </div>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">Flood Reroute</span>
+              </div>
+              <p class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1">Flooded culverts shift Umguza &amp; Esigodini trunks. Saves 24.6%.</p>
+            </div>
+
+            <div class="scenario-card bg-canvas dark:bg-canvas-dark" data-scenario="fuel" role="radio" aria-checked="false" tabindex="0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="fuel" class="w-4 h-4 text-cost-bad shrink-0"></i>
+                  <span class="font-heading font-semibold text-sm text-txt-primary dark:text-txt-primary-dark">High Fuel Surge</span>
+                </div>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-brand-amber-tint dark:bg-brand-amber/20 text-brand-amber">VAM Advantage</span>
+              </div>
+              <p class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1">Fuel hike shifts corridors &amp; shows VAM beating Least Cost.</p>
+            </div>
+          </div>
+
+          <p id="scenario-description" class="text-xs text-txt-secondary dark:text-txt-secondary-dark mt-3 leading-relaxed"></p>
+        </div>
+
+        <!-- Method Selector -->
+        <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-4 h-4 text-brand-amber"></i>
+              2. Solving Algorithm
+            </h2>
+            <span id="result-method-badge" class="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green">Vogel's Approximation</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Solving method">
+            <button type="button" class="method-pill selected" data-method="vam" role="radio" aria-checked="true">
+              <i data-lucide="target" class="w-4 h-4 mx-auto mb-1"></i>
+              <span class="block text-xs font-semibold">VAM</span>
+              <span class="block text-[10px] opacity-80">Near-Optimal</span>
+            </button>
+            <button type="button" class="method-pill" data-method="least_cost" role="radio" aria-checked="false">
+              <i data-lucide="arrow-down-narrow-wide" class="w-4 h-4 mx-auto mb-1"></i>
+              <span class="block text-xs font-semibold">Least Cost</span>
+              <span class="block text-[10px] opacity-80">Greedy Cell</span>
+            </button>
+            <button type="button" class="method-pill" data-method="nwc" role="radio" aria-checked="false">
+              <i data-lucide="corner-right-down" class="w-4 h-4 mx-auto mb-1"></i>
+              <span class="block text-xs font-semibold">NW Corner</span>
+              <span class="block text-[10px] opacity-80">Basic Start</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cost, Capacity & Sandbox Matrix -->
+        <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+              <i data-lucide="grid-3x3" class="w-4 h-4 text-brand-green"></i>
+              3. Cost &amp; Capacity Matrix
+            </h2>
+            <span id="balance-status-pill" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green font-medium">
+              Balanced (400t = 400t)
+            </span>
+          </div>
+
+          <div id="sandbox-banner" class="hidden mb-3 p-3 rounded-lg bg-brand-amber-tint/70 dark:bg-brand-amber/10 border border-brand-amber/30 text-xs text-txt-primary dark:text-txt-primary-dark flex items-start gap-2">
+            <i data-lucide="wrench" class="w-4 h-4 text-brand-amber shrink-0 mt-0.5"></i>
+            <div>
+              <strong>What-If Sandbox Active:</strong> Edit any unit cost ($), farm supply (t), market demand (t), or block a flooded road (<i data-lucide="ban" class="w-3 h-3 inline text-cost-bad"></i>) then apply. Unbalanced totals automatically trigger a Dummy Farm or Market.
+            </div>
+          </div>
+
+          <div id="sandbox-validation-banner" class="hidden mb-3 p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-xs text-cost-bad flex items-start gap-2" role="alert">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="sandbox-validation-text"></span>
+          </div>
+
+          <div id="cost-matrix-container" class="overflow-x-auto">
+            <p class="text-sm text-txt-muted dark:text-txt-muted-dark text-center py-6">Initializing transport matrix...</p>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-[11px] text-txt-muted dark:text-txt-muted-dark">
+              Costs in USD/tonne &middot; Green cell outline = active optimized route
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="undo-sandbox-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark hover:border-brand-amber text-txt-primary dark:text-txt-primary-dark rounded-lg text-xs font-medium transition-colors min-h-[40px]">
+                <i data-lucide="undo-2" class="w-3.5 h-3.5 text-brand-amber"></i>
+                <span>Undo</span>
+              </button>
+              <button id="solve-custom-btn" type="button" class="hidden inline-flex items-center gap-2 px-4 py-2 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-xs font-semibold transition-colors min-h-[40px]">
+                <span id="solve-btn-spinner" class="spinner hidden !w-3.5 !h-3.5"></span>
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Recalculate Routes</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: PERSISTENT ALWAYS-VISIBLE BULAWAYO MAP -->
+      <div class="lg:col-span-7 lg:sticky lg:top-20">
+        <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-4 sm:p-5 shadow-sm">
+          <!-- Map Header + Overlay Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+            <div>
+              <h2 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+                <i data-lucide="map" class="w-4 h-4 text-brand-amber"></i>
+                Bulawayo Spatial Dispatch Map
+              </h2>
+              <p class="text-xs text-txt-muted dark:text-txt-muted-dark">
+                Hover a dispatch card or click a corridor to inspect tonnage, distance, and cost.
+              </p>
+            </div>
+
+            <div class="inline-flex rounded-lg bg-canvas dark:bg-canvas-dark p-1 border border-border dark:border-border-dark self-start" role="group" aria-label="Map overlay mode">
+              <button type="button" class="map-overlay-btn active" data-overlay="optimal">Optimized</button>
+              <button type="button" class="map-overlay-btn" data-overlay="habit">Habit Baseline</button>
+              <button type="button" class="map-overlay-btn" data-overlay="compare">Compare Both</button>
+            </div>
+          </div>
+
+          <!-- Corridor Legend -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-txt-secondary dark:text-txt-secondary-dark mb-3 px-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1B5E3B] inline-block"></span> Umguza
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7] inline-block"></span> Nyamandlovu
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D97706] inline-block"></span> Esigodini
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-[#0F1715] dark:bg-white inline-block"></span> Urban Market Hub
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-txt-muted dark:text-txt-muted-dark">
+              <span class="w-4 border-t-2 border-dashed border-cost-bad inline-block"></span> Unoptimized Habit
+            </span>
+          </div>
+
+          <!-- Leaflet Map Container (Always Visible) -->
+          <div class="relative">
+            <div id="demo-map" aria-label="Interactive Bulawayo farm-to-market dispatch map"></div>
+            <div id="map-tile-warning" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[500] max-w-[92%] sm:max-w-md px-3.5 py-2.5 rounded-lg bg-white/95 dark:bg-slate-900/95 border border-brand-amber/60 shadow-lg text-xs text-txt-primary dark:text-txt-primary-dark flex items-center gap-2.5" role="status">
+              <i data-lucide="cloud-off" class="w-4 h-4 text-brand-amber shrink-0"></i>
+              <span class="flex-1">Base map tiles unavailable; corridor overlays remain active.</span>
+              <button id="retry-tiles-btn" type="button" class="px-2.5 py-1 rounded bg-brand-amber text-white font-semibold hover:opacity-90 transition-opacity shrink-0">Retry Tiles</button>
+              <button id="dismiss-tile-warning-btn" type="button" aria-label="Dismiss map warning" class="p-1 text-txt-muted hover:text-txt-primary dark:hover:text-white shrink-0">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Corridor Telemetry Bar -->
+          <div id="map-focus-bar" class="mt-3 p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark text-xs text-txt-secondary dark:text-txt-secondary-dark flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-green"></i>
+              <span>Hover any route line or dispatch instruction below to inspect corridor metrics.</span>
+            </span>
+            <span id="map-distance-summary" class="font-mono font-medium text-brand-green"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TABBED OPERATIONS & ACADEMIC DEEP-DIVE
+     ============================================================ -->
+<section class="py-8 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Backend Operational Warnings -->
+    <div id="solver-warnings-banner" class="hidden mb-5 p-3.5 rounded-xl bg-brand-amber-tint/70 dark:bg-brand-amber/15 border border-brand-amber/40 text-xs text-txt-primary dark:text-txt-primary-dark flex items-start gap-2.5" role="status">
+      <i data-lucide="alert-triangle" class="w-4 h-4 text-brand-amber shrink-0 mt-0.5"></i>
+      <div id="solver-warnings-list" class="space-y-1"></div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border dark:border-border-dark pb-4 mb-6 no-print">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tool analysis views">
+        <button type="button" id="tab-btn-dispatch" class="workspace-tab-btn active" data-tab="dispatch" role="tab" aria-selected="true" aria-controls="panel-dispatch">
+          <i data-lucide="truck" class="w-4 h-4"></i>
+          <span>Farmer Dispatch &amp; WhatsApp Alert</span>
+        </button>
+        <button type="button" id="tab-btn-stepper" class="workspace-tab-btn" data-tab="stepper" role="tab" aria-selected="false" aria-controls="panel-stepper">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i>
+          <span>Algorithm Tableau Stepper</span>
+          <span id="stepper-count-pill" class="ml-1 px-2 py-0.5 text-[11px] font-mono rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green">0</span>
+        </button>
+        <button type="button" id="tab-btn-benchmark" class="workspace-tab-btn" data-tab="benchmark" role="tab" aria-selected="false" aria-controls="panel-benchmark">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Method Comparison &amp; Chart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 1: FARMER DISPATCH & WHATSAPP PROTOTYPE
+         ========================================== -->
+    <div id="panel-dispatch" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-dispatch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left: Actionable Farmer Dispatch Orders + Savings Strip -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+                <i data-lucide="route" class="w-5 h-5 text-brand-green"></i>
+                Recommended Dispatch Plan
+              </h3>
+              <span class="text-xs text-txt-muted dark:text-txt-muted-dark">Hover card to spotlight on map</span>
+            </div>
+            <div id="farmer-advice" class="space-y-2.5">
+              <!-- Populated by demo.js -->
+            </div>
+          </div>
+
+          <!-- Before vs After Savings Cards -->
+          <div>
+            <h3 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-3 flex items-center gap-2">
+              <i data-lucide="piggy-bank" class="w-4 h-4 text-cost-good"></i>
+              Before vs. After Cost Breakdown
+            </h3>
+            <div id="savings-comparison">
+              <!-- Populated by demo.js -->
+            </div>
+          </div>
+
+          <!-- Allocation Matrix Summary -->
+          <div>
+            <h3 class="font-heading font-semibold text-sm text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-3">
+              Optimal Allocation Matrix (Tonnes)
+            </h3>
+            <div id="result-allocation-table">
+              <!-- Populated by demo.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Level 3 WhatsApp Prototype Preview (PDF Slide 5 & Month 5) -->
+        <div class="lg:col-span-5">
+          <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-amber-tint dark:bg-brand-amber/15 text-brand-amber text-xs font-medium">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Level 3 Prototype
+              </span>
+              <span class="text-xs text-txt-muted dark:text-txt-muted-dark">PDF Slide 5 &amp; Month 5</span>
+            </div>
+
+            <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-1">
+              WhatsApp Farmer Route Alert
+            </h3>
+            <p class="text-xs text-txt-secondary dark:text-txt-secondary-dark mb-4">
+              Low-data dispatch alert sent directly to farm cooperatives &mdash; zero app install needed.
+            </p>
+
+            <!-- Farm Switcher for WhatsApp Preview -->
+            <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Select farm corridor for alert preview">
+              <button type="button" class="wa-farm-btn active" data-farm-idx="0">Umguza</button>
+              <button type="button" class="wa-farm-btn" data-farm-idx="1">Nyamandlovu</button>
+              <button type="button" class="wa-farm-btn" data-farm-idx="2">Esigodini</button>
+            </div>
+
+            <!-- Simulated WhatsApp Chat Card (Light/Dark clean frame, no emojis) -->
+            <div class="wa-phone-frame rounded-xl overflow-hidden border border-border dark:border-border-dark shadow-sm">
+              <div class="bg-brand-green text-white px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+                    <i data-lucide="sprout" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold leading-tight">FarmRoutes Dispatch Bot</div>
+                    <div class="text-[10px] text-white/80">Bulawayo Cooperative Service</div>
+                  </div>
+                </div>
+                <i data-lucide="check-check" class="w-4 h-4 text-white/80"></i>
+              </div>
+
+              <div class="p-4 bg-[#EFEAE2] dark:bg-[#0d141a] space-y-3">
+                <!-- Farmer incoming message -->
+                <div class="ml-auto max-w-[80%] bg-[#D9FDD3] dark:bg-[#005C4B] text-[#0F1715] dark:text-[#F1F5F9] rounded-lg rounded-tr-none px-3 py-2 text-xs shadow-sm">
+                  <span id="wa-farmer-query">ROUTE UMGUZA 120T</span>
+                  <div class="text-[10px] opacity-60 text-right mt-0.5">06:15</div>
+                </div>
+
+                <!-- Bot dispatch reply -->
+                <div class="mr-auto max-w-[92%] bg-white dark:bg-[#1f2c34] text-[#0F1715] dark:text-[#F1F5F9] rounded-lg rounded-tl-none px-3.5 py-2.5 text-xs shadow-sm">
+                  <pre id="wa-preview-box" class="font-mono text-[11px] leading-relaxed whitespace-pre-wrap break-words"></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alert Actions -->
+            <div class="grid grid-cols-2 gap-2.5 mt-4 no-print">
+              <button id="wa-copy-btn" type="button" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-brand-green rounded-lg text-xs font-medium text-txt-primary dark:text-txt-primary-dark transition-colors min-h-[44px]">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-green"></i>
+                <span id="wa-copy-label">Copy Alert Text</span>
+              </button>
+              <button id="wa-print-btn" type="button" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 bg-brand-amber-tint dark:bg-brand-amber/15 border border-brand-amber/30 hover:bg-brand-amber hover:text-white rounded-lg text-xs font-medium text-brand-amber transition-colors min-h-[44px]">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Open Dispatch Receipt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: ALGORITHM TABLEAU STEPPER (LEVEL 1)
+         ========================================== -->
+    <div id="panel-stepper" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-stepper">
+      <div class="mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-4">
+        <div>
+          <h3 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+            <i data-lucide="cpu" class="w-4 h-4 text-brand-green"></i>
+            Interactive Algorithm Walkthrough (<span id="stepper-method-name">Vogel's Approximation</span>)
+          </h3>
+          <p class="text-xs text-txt-muted dark:text-txt-muted-dark mt-0.5">
+            Step through every calculation cell-by-cell and watch allocations build live on the tableau and Bulawayo map.
+          </p>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="step-reset-btn" type="button" aria-label="Reset stepper to start" class="stepper-ctrl-btn">
+            <i data-lucide="skip-back" class="w-4 h-4"></i>
+          </button>
+          <button id="step-prev-btn" type="button" aria-label="Previous step" class="stepper-ctrl-btn">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="step-play-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-xs font-semibold transition-colors min-h-[44px]">
+            <i id="step-play-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span id="step-play-label">Play Steps</span>
+          </button>
+          <button id="step-next-btn" type="button" aria-label="Next step" class="stepper-ctrl-btn">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button id="step-end-btn" type="button" aria-label="Jump to final solution" class="stepper-ctrl-btn">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+          </button>
+          <span id="step-counter-badge" class="ml-1 px-3 py-1.5 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark font-mono text-xs font-semibold text-txt-primary dark:text-txt-primary-dark">
+            Step 0 / 0
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="w-full h-1.5 bg-border dark:bg-border-dark rounded-full overflow-hidden mb-6">
+        <div id="step-progress-bar" class="h-full bg-brand-green transition-all duration-200" style="width: 100%"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Live Tableau -->
+        <div class="lg:col-span-6">
+          <h4 class="font-heading font-semibold text-sm text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-3">
+            Live Transportation Tableau
+          </h4>
+          <div id="stepper-tableau" class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-4 overflow-x-auto">
+            <!-- Dynamically updated on each step -->
+          </div>
+          <div class="mt-3 flex flex-wrap gap-3 text-[11px] text-txt-muted dark:text-txt-muted-dark">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-brand-amber bg-brand-amber-tint inline-block"></span> Current Step Target</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-green-tint border border-brand-green inline-block"></span> Allocated Tonnage</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gray-200 dark:bg-slate-700 inline-block opacity-60"></span> Crossed Out (Exhausted / Satisfied)</span>
+          </div>
+        </div>
+
+        <!-- Clickable Step-by-Step Log -->
+        <div class="lg:col-span-6">
+          <h4 class="font-heading font-semibold text-sm text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-3">
+            Decision Audit Trail (Click Any Step)
+          </h4>
+          <div id="result-step-log" class="step-log-container bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark">
+            <!-- Populated by demo.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: METHOD COMPARISON & CHART
+         ========================================== -->
+    <div id="panel-benchmark" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-benchmark">
+      <div id="method-insight-banner" class="mb-6 p-4 rounded-xl bg-brand-green-tint/70 dark:bg-brand-green/10 border border-brand-green/30 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-brand-green shrink-0 mt-0.5"></i>
+        <p id="method-insight-text" class="text-sm text-txt-primary dark:text-txt-primary-dark leading-relaxed"></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6">
+          <div id="comparison-panel" class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-4">
+            <!-- Populated automatically by /api/solve-all -->
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+            <div class="relative" style="height: 320px;">
+              <canvas id="cost-chart"></canvas>
+              <div id="chart-fallback-notice" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-canvas/95 dark:bg-canvas-dark/95 rounded-lg border border-dashed border-border dark:border-border-dark">
+                <i data-lucide="bar-chart-2" class="w-8 h-8 text-txt-muted dark:text-txt-muted-dark mb-2"></i>
+                <p class="text-sm font-medium text-txt-primary dark:text-txt-primary-dark">Chart library unavailable offline</p>
+                <p class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1 max-w-xs">All algorithm cost totals and optimality gaps remain available in the comparison table.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /#demo-screen-shell -->
+
+<!-- ============================================================
+     TYPED TOAST STACK (NON-PRINTING)
+     ============================================================ -->
+<div id="toast-stack" class="toast-stack no-print" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============================================================
+     ACCESSIBLE CONFIRMATION DIALOG
+     ============================================================ -->
+<dialog id="confirm-modal" class="fr-dialog fr-dialog-sm no-print" aria-labelledby="confirm-modal-title">
+  <div class="p-6">
+    <div class="flex items-start gap-3.5">
+      <div id="confirm-modal-icon-wrap" class="w-10 h-10 rounded-full bg-brand-amber-tint text-brand-amber flex items-center justify-center shrink-0">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h2 id="confirm-modal-title" class="font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark">Confirm Action</h2>
+        <p id="confirm-modal-message" class="text-sm text-txt-secondary dark:text-txt-secondary-dark mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+    <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+      <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-lg border border-border dark:border-border-dark text-sm font-medium text-txt-primary dark:text-txt-primary-dark hover:bg-canvas dark:hover:bg-white/5 transition-colors min-h-[44px]">
+        Cancel
+      </button>
+      <button id="confirm-accept-btn" type="button" class="px-4 py-2.5 rounded-lg bg-brand-amber hover:opacity-90 text-white text-sm font-semibold transition-opacity min-h-[44px]">
+        Confirm
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     INTERACTIVE SYSTEM GUIDE & CUSTOM SCENARIO WIZARD DIALOG
+     ============================================================ -->
+<dialog id="dispatch-wizard-modal" class="fr-dialog fr-dialog-lg no-print" aria-labelledby="wizard-title">
+  <div class="flex flex-col max-h-[90vh]">
+    <!-- Wizard Header + Mode Switcher -->
+    <div class="px-6 py-4 border-b border-border dark:border-border-dark flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-brand-green-tint dark:bg-brand-green/20 text-brand-green flex items-center justify-center shrink-0">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 id="wizard-title" class="font-heading font-bold text-base sm:text-lg text-txt-primary dark:text-txt-primary-dark leading-tight">FarmRoutes System Guide</h2>
+          <p id="wizard-subtitle" class="text-xs text-txt-muted dark:text-txt-muted-dark">Step-by-step walkthrough of how FarmRoutes optimizes Bulawayo produce routes</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-canvas dark:bg-canvas-dark p-1 border border-border dark:border-border-dark text-xs" role="tablist" aria-label="Wizard mode">
+          <button id="wizard-mode-tour-btn" type="button" class="wiz-mode-btn px-3 py-1.5 rounded-md font-semibold bg-brand-green text-white transition-colors" role="tab" aria-selected="true">
+            How It Works
+          </button>
+          <button id="wizard-mode-setup-btn" type="button" class="wiz-mode-btn px-3 py-1.5 rounded-md font-medium text-txt-secondary dark:text-txt-secondary-dark hover:text-txt-primary dark:hover:text-white transition-colors" role="tab" aria-selected="false">
+            Custom Setup
+          </button>
+        </div>
+        <button id="wizard-close-btn" type="button" aria-label="Close system guide" class="p-2 rounded-lg text-txt-muted hover:text-txt-primary dark:hover:text-white hover:bg-canvas dark:hover:bg-white/5 min-w-[44px] min-h-[44px] flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Indicator (Tour: 5 steps | Setup: 4 steps) -->
+    <div class="px-6 py-3 bg-canvas dark:bg-canvas-dark border-b border-border dark:border-border-dark">
+      <ol id="wizard-tour-stepper" class="wizard-steps grid grid-cols-5 gap-1.5 text-xs">
+        <li class="wizard-step active cursor-pointer" data-tour-step="1" aria-current="step"><span class="wizard-step-num">1</span><span class="hidden sm:inline truncate">The Problem</span></li>
+        <li class="wizard-step cursor-pointer" data-tour-step="2"><span class="wizard-step-num">2</span><span class="hidden sm:inline truncate">Map &amp; Matrix</span></li>
+        <li class="wizard-step cursor-pointer" data-tour-step="3"><span class="wizard-step-num">3</span><span class="hidden sm:inline truncate">Algorithms</span></li>
+        <li class="wizard-step cursor-pointer" data-tour-step="4"><span class="wizard-step-num">4</span><span class="hidden sm:inline truncate">Sandbox</span></li>
+        <li class="wizard-step cursor-pointer" data-tour-step="5"><span class="wizard-step-num">5</span><span class="hidden sm:inline truncate">Dispatch &amp; PDF</span></li>
+      </ol>
+
+      <ol id="wizard-stepper" class="hidden wizard-steps grid grid-cols-4 gap-2 text-xs">
+        <li class="wizard-step active" data-step="1" aria-current="step">
+          <span class="wizard-step-num">1</span>
+          <span class="hidden sm:inline truncate">Conditions</span>
+        </li>
+        <li class="wizard-step" data-step="2">
+          <span class="wizard-step-num">2</span>
+          <span class="hidden sm:inline truncate">Farm Supply</span>
+        </li>
+        <li class="wizard-step" data-step="3">
+          <span class="wizard-step-num">3</span>
+          <span class="hidden sm:inline truncate">Markets &amp; Roads</span>
+        </li>
+        <li class="wizard-step" data-step="4">
+          <span class="wizard-step-num">4</span>
+          <span class="hidden sm:inline truncate">Review &amp; Solve</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Inline Dirty Close Warning (Replaces stacked modals) -->
+    <div id="wizard-dirty-guard" class="hidden mx-6 mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-brand-amber/50 text-xs flex flex-wrap items-center justify-between gap-3" role="alert">
+      <span class="text-txt-primary dark:text-txt-primary-dark font-medium">You have unapplied edits in Custom Setup. Discard and exit?</span>
+      <div class="flex items-center gap-2">
+        <button id="wizard-keep-editing-btn" type="button" class="px-3 py-1.5 rounded border border-border dark:border-border-dark bg-surface dark:bg-surface-dark font-medium">Keep Editing</button>
+        <button id="wizard-discard-exit-btn" type="button" class="px-3 py-1.5 rounded bg-cost-bad text-white font-semibold">Discard &amp; Exit</button>
+      </div>
+    </div>
+
+    <!-- Wizard Step Content -->
+    <div class="p-6 overflow-y-auto wizard-body">
+      <div id="wizard-validation-msg" class="hidden mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-xs text-cost-bad flex items-center gap-2" role="alert">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <span id="wizard-validation-text"></span>
+      </div>
+
+      <!-- =========================================================
+           MODE A: HOW IT WORKS (5-STEP INTERACTIVE SYSTEM TOUR)
+           ========================================================= -->
+      <div id="wizard-tour-wrapper">
+        <!-- Tour Step 1 -->
+        <div id="tour-step-1" class="tour-pane space-y-4">
+          <h3 class="wizard-step-heading font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark" tabindex="-1">1. Why Farmers Overpay Without Optimization</h3>
+          <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark leading-relaxed">
+            Smallholder farmers from <strong>Umguza</strong>, <strong>Nyamandlovu</strong>, and <strong>Esigodini</strong> often sell to familiar markets out of habit. Even when moving the exact same <strong>400 tonnes</strong> of produce into Bulawayo, uncoordinated deliveries trigger costly half-empty detours.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-brand-green mb-1">3 Regional Farm Hubs</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Umguza (120t), Nyamandlovu (100t), Esigodini (180t) &mdash; Supply \(a_i\)</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-brand-amber mb-1">9 Freight Corridors</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Per-tonne haulage cost \(c_{ij}\) reflecting distance, fuel &amp; road conditions</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-txt-primary dark:text-txt-primary-dark mb-1">3 Bulawayo Markets</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Renkini (150t), Emganwini (120t), Makokoba (130t) &mdash; Demand \(b_j\)</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-brand-green-tint/70 dark:bg-brand-green/15 border border-brand-green/30 text-xs flex flex-wrap items-center justify-between gap-3">
+            <span><strong>Impact across scenarios:</strong> Replacing habit with FarmRoutes saves <strong>17.2%</strong> in Dry Season ($2,440 &rarr; $2,020), <strong>24.6%</strong> during Floods ($3,410 &rarr; $2,570), and <strong>15.2%</strong> during Fuel Surges ($3,960 &rarr; $3,360).</span>
+            <button type="button" data-tour-action="load-rain" class="px-3 py-1.5 rounded-lg bg-brand-green text-white font-semibold hover:bg-brand-green-hover shrink-0">Try Rain Scenario Live</button>
+          </div>
+        </div>
+
+        <!-- Tour Step 2 -->
+        <div id="tour-step-2" class="tour-pane hidden space-y-4">
+          <h3 class="wizard-step-heading font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark" tabindex="-1">2. Reading the Command Center &amp; Live Map</h3>
+          <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark leading-relaxed">
+            The top KPI strip updates live whenever you switch scenario, algorithm, or cost cell. Below it, the left deck shows your cost &amp; tonnage table while the right panel maps every assigned truck corridor onto Bulawayo roads.
+          </p>
+          <ul class="space-y-2.5 text-xs text-txt-secondary dark:text-txt-secondary-dark">
+            <li class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark flex items-start gap-2.5">
+              <i data-lucide="grid-3x3" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i>
+              <span><strong>Green Cost Cells (Section 3):</strong> Cells highlighted in green show active shipments (for example <strong>120t</strong> from Umguza to Renkini at <strong>$4/t</strong>). Empty cells move 0 tonnes.</span>
+            </li>
+            <li class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark flex items-start gap-2.5">
+              <i data-lucide="map" class="w-4 h-4 text-brand-amber shrink-0 mt-0.5"></i>
+              <span><strong>Map Overlays &amp; Hover Sync:</strong> Toggle <strong>Optimized</strong> vs. <strong>Habit Baseline</strong> vs. <strong>Compare Both</strong> above the map. Hovering any route card highlights that corridor arc and shows tonne-km telemetry.</span>
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tour-action="compare-map" class="px-3.5 py-2 rounded-lg bg-brand-green text-white text-xs font-semibold hover:bg-brand-green-hover">Turn On "Compare Both" on Map</button>
+          </div>
+        </div>
+
+        <!-- Tour Step 3 -->
+        <div id="tour-step-3" class="tour-pane hidden space-y-4">
+          <h3 class="wizard-step-heading font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark" tabindex="-1">3. Why Vogel's Method (VAM) Beats Simpler Rules</h3>
+          <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark leading-relaxed">
+            FarmRoutes lets you compare three classic heuristics against the exact linear programming minimum solved by <strong>SciPy HiGHS</strong>:
+          </p>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <strong class="text-txt-primary dark:text-txt-primary-dark">Northwest Corner (NWC):</strong> Starts strictly at top-left without looking at cost &mdash; fast structure, worst spend ($3,620 during Rain!).
+            </div>
+            <div class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <strong class="text-blue-600 dark:text-blue-400">Least Cost Method:</strong> Greedily picks the lowest rate available right now &mdash; better, yet gets forced into expensive corridors on Fuel Surge ($3,480).
+            </div>
+            <div class="p-3 rounded-lg bg-brand-green-tint/70 dark:bg-brand-green/15 border border-brand-green/40">
+              <strong class="text-brand-green">Vogel's Approximation (VAM &mdash; Recommended):</strong> Calculates row &amp; column <em>penalties</em> (2nd lowest minus lowest cost) to avoid painful detours early &mdash; hitting true LP Optimal ($2,020 / $2,570 / $3,360) across all scenarios.
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tour-action="open-stepper" class="px-3.5 py-2 rounded-lg bg-brand-green text-white text-xs font-semibold hover:bg-brand-green-hover">Watch Algorithm Tableau Stepper</button>
+            <button type="button" data-tour-action="open-benchmark" class="px-3.5 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-semibold hover:border-brand-green">Open Cost Comparison Chart</button>
+          </div>
+        </div>
+
+        <!-- Tour Step 4 -->
+        <div id="tour-step-4" class="tour-pane hidden space-y-4">
+          <h3 class="wizard-step-heading font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark" tabindex="-1">4. Simulating Floods &amp; Harvest Shifts (Sandbox)</h3>
+          <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark leading-relaxed">
+            Real farm logistics change daily. Turn on <strong>What-If Sandbox</strong> to test how disruptions change truck routing in real time:
+          </p>
+          <ul class="space-y-2 text-xs text-txt-secondary dark:text-txt-secondary-dark">
+            <li class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark"><strong>Edit Tariffs &amp; Tonnage:</strong> Click any cost cell (<span class="font-mono font-semibold">$/t</span>), farm supply (<span class="font-mono font-semibold">t</span>), or market demand (<span class="font-mono font-semibold">t</span>). Whenever total supply differs from demand, FarmRoutes automatically adds a virtual <strong>Dummy Farm or Dummy Reserve</strong> so optimization never stalls.</li>
+            <li class="p-3 rounded-lg bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark"><strong>Block Flooded Roads:</strong> Click the ban button on any corridor cell to inject a <strong>$999/t detour penalty</strong> &mdash; safety confirmations protect you from accidentally discarding edits or isolating a farm. Press <kbd class="kbd-chip">Z</kbd> anytime to Undo.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tour-action="open-sandbox" class="px-3.5 py-2 rounded-lg bg-brand-amber text-white text-xs font-semibold hover:opacity-90">Turn On What-If Sandbox</button>
+            <button type="button" data-tour-action="switch-custom-setup" class="px-3.5 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-semibold hover:border-brand-green">Use Custom Setup Builder</button>
+          </div>
+        </div>
+
+        <!-- Tour Step 5 -->
+        <div id="tour-step-5" class="tour-pane hidden space-y-4">
+          <h3 class="wizard-step-heading font-heading font-bold text-lg text-txt-primary dark:text-txt-primary-dark" tabindex="-1">5. Taking Action: WhatsApp Alerts, CSV &amp; Printed Manifests</h3>
+          <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark leading-relaxed">
+            Smallholder farmers don't need complex math software on rural 2G phones. FarmRoutes bridges optimization directly into field operations:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-brand-green mb-1">Level 3 WhatsApp Bot</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Zero-app SMS/WhatsApp dispatch alerts showing exact truck loads &amp; spends per farm hub.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-brand-amber mb-1">Level 2 Excel CSV</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Download itemized route manifests for cooperative accounting spreadsheets.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark">
+              <div class="font-semibold text-txt-primary dark:text-txt-primary-dark mb-1">Official A4 Receipt</div>
+              <div class="text-txt-secondary dark:text-txt-secondary-dark">Print-ready dispatch sheet with weighbridge sign-off lines and constraint checks.</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-tour-action="open-receipt" class="px-3.5 py-2 rounded-lg bg-brand-green text-white text-xs font-semibold hover:bg-brand-green-hover">Open Dispatch Receipt</button>
+            <button type="button" data-tour-action="export-csv" class="px-3.5 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-semibold hover:border-brand-amber">Download Excel CSV</button>
+            <button type="button" data-tour-action="switch-custom-setup" class="px-3.5 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-semibold hover:border-brand-green">Build Custom Plan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           MODE B: CUSTOM SCENARIO BUILDER (4-STEP CONFIGURATOR)
+           ========================================================= -->
+      <div id="wizard-setup-wrapper" class="hidden">
+        <!-- STEP 1: OPERATING CONDITIONS -->
+        <div id="wizard-step-1" class="wizard-pane">
+          <h3 class="wizard-step-heading font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-1" tabindex="-1">Step 1: Select Operating Conditions</h3>
+          <p class="text-xs text-txt-secondary dark:text-txt-secondary-dark mb-4">Choose the Bulawayo corridor cost profile that best matches today's transport environment.</p>
+          <div id="wizard-scenario-list" class="grid grid-cols-1 gap-3" role="radiogroup" aria-label="Wizard operating scenario"></div>
+        </div>
+
+        <!-- STEP 2: FARM SUPPLY -->
+        <div id="wizard-step-2" class="wizard-pane hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="wizard-step-heading font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark" tabindex="-1">Step 2: Harvest Supply by Farm Hub (tonnes)</h3>
+              <p class="text-xs text-txt-secondary dark:text-txt-secondary-dark">Adjust regional cooperative supply or load a quick seasonal harvest profile.</p>
+            </div>
+            <span id="wiz-total-supply" class="px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green font-mono text-xs font-semibold">Total: 400t</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button type="button" class="wiz-preset-btn px-3 py-1.5 rounded-lg border border-border dark:border-border-dark text-xs font-medium hover:border-brand-green" data-scale="1">Baseline Harvest (400t)</button>
+            <button type="button" class="wiz-preset-btn px-3 py-1.5 rounded-lg border border-border dark:border-border-dark text-xs font-medium hover:border-brand-green" data-scale="1.25">Peak Harvest (+25%)</button>
+            <button type="button" class="wiz-preset-btn px-3 py-1.5 rounded-lg border border-border dark:border-border-dark text-xs font-medium hover:border-brand-amber" data-scale="0.8">Dry Spell (-20%)</button>
+          </div>
+
+          <div id="wizard-supply-controls" class="space-y-4"></div>
+        </div>
+
+        <!-- STEP 3: MARKET DEMAND & ROAD CLOSURES -->
+        <div id="wizard-step-3" class="wizard-pane hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="wizard-step-heading font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark" tabindex="-1">Step 3: Market Demand &amp; Road Closures</h3>
+              <p class="text-xs text-txt-secondary dark:text-txt-secondary-dark">Set wholesale market demand and flag any flooded or impassable corridors.</p>
+            </div>
+            <span id="wiz-balance-badge" class="px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/20 text-brand-green font-mono text-xs font-semibold">Balanced</span>
+          </div>
+
+          <div id="wizard-demand-controls" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
+
+          <div>
+            <h4 class="font-heading font-semibold text-xs uppercase tracking-wide text-txt-muted dark:text-txt-muted-dark mb-2">Corridor Road Closures (Applies $999/t Emergency Detour)</h4>
+            <div id="wiz-road-closures-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: METHOD & REVIEW -->
+        <div id="wizard-step-4" class="wizard-pane hidden">
+          <h3 class="wizard-step-heading font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-1" tabindex="-1">Step 4: Select Algorithm &amp; Review Plan</h3>
+          <p class="text-xs text-txt-secondary dark:text-txt-secondary-dark mb-4">Vogel's Approximation (VAM) is recommended for daily cooperative dispatch as it consistently nears or matches LP optimality.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5" role="radiogroup" aria-label="Wizard algorithm selection">
+            <button type="button" class="wiz-method-card p-3 rounded-xl border text-left selected" data-wiz-method="vam">
+              <div class="font-heading font-semibold text-sm text-brand-green">Vogel's (VAM)</div>
+              <div class="text-[11px] text-txt-muted dark:text-txt-muted-dark mt-0.5">Recommended &middot; Penalty-guided</div>
+            </button>
+            <button type="button" class="wiz-method-card p-3 rounded-xl border text-left" data-wiz-method="least_cost">
+              <div class="font-heading font-semibold text-sm text-txt-primary dark:text-txt-primary-dark">Least Cost</div>
+              <div class="text-[11px] text-txt-muted dark:text-txt-muted-dark mt-0.5">Greedy lowest-tariff selection</div>
+            </button>
+            <button type="button" class="wiz-method-card p-3 rounded-xl border text-left" data-wiz-method="nwc">
+              <div class="font-heading font-semibold text-sm text-txt-primary dark:text-txt-primary-dark">Northwest Corner</div>
+              <div class="text-[11px] text-txt-muted dark:text-txt-muted-dark mt-0.5">Sequential structural baseline</div>
+            </button>
+          </div>
+
+          <div id="wiz-review-summary" class="p-4 rounded-xl bg-canvas dark:bg-canvas-dark border border-border dark:border-border-dark text-xs space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wizard Footer -->
+    <div class="px-6 py-4 bg-canvas dark:bg-canvas-dark border-t border-border dark:border-border-dark flex flex-wrap items-center justify-between gap-3">
+      <button id="wizard-cancel-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-txt-secondary dark:text-txt-secondary-dark hover:text-txt-primary dark:hover:text-white min-h-[40px]">
+        Close
+      </button>
+      <div class="flex items-center gap-2.5">
+        <button id="wizard-prev-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark text-xs font-semibold text-txt-primary dark:text-txt-primary-dark hover:border-brand-green min-h-[44px]">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Back
+        </button>
+        <button id="wizard-next-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-brand-green hover:bg-brand-green-hover text-white text-xs font-semibold min-h-[44px]">
+          Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <button id="wizard-tour-done-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-brand-green hover:bg-brand-green-hover text-white text-xs font-semibold min-h-[44px]">
+          <i data-lucide="check" class="w-4 h-4"></i> Start Exploring
+        </button>
+        <button id="wizard-apply-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-brand-green hover:bg-brand-green-hover text-white text-xs font-semibold min-h-[44px] shadow-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Generate Dispatch Plan
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     OFFICIAL DISPATCH RECEIPT PREVIEW MODAL
+     ============================================================ -->
+<dialog id="dispatch-receipt-modal" class="fr-dialog fr-dialog-xl no-print" aria-labelledby="receipt-modal-title">
+  <div class="flex flex-col max-h-[92vh]">
+    <div class="px-5 sm:px-6 py-4 border-b border-border dark:border-border-dark flex flex-wrap items-center justify-between gap-3 bg-surface dark:bg-surface-dark">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-brand-green-tint dark:bg-brand-green/20 text-brand-green flex items-center justify-center">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 id="receipt-modal-title" class="font-heading font-bold text-base sm:text-lg text-txt-primary dark:text-txt-primary-dark leading-tight">Official FarmRoutes Dispatch Receipt</h2>
+          <p class="text-xs text-txt-muted dark:text-txt-muted-dark">Comprehensive corridor manifest ready for print, PDF export, or Excel CSV download</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="receipt-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-medium text-txt-primary dark:text-txt-primary-dark hover:border-brand-green min-h-[40px]">
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-green"></i> Copy Summary
+        </button>
+        <button id="receipt-csv-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border dark:border-border-dark text-xs font-medium text-txt-primary dark:text-txt-primary-dark hover:border-brand-amber min-h-[40px]">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-brand-amber"></i> Export CSV
+        </button>
+        <button id="receipt-print-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-green hover:bg-brand-green-hover text-white text-xs font-semibold min-h-[40px] shadow-sm">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+        </button>
+        <button id="receipt-close-btn" type="button" aria-label="Close dispatch receipt" class="p-2 rounded-lg text-txt-muted hover:text-txt-primary dark:hover:text-white min-w-[40px] min-h-[40px] flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-6 overflow-y-auto bg-slate-100 dark:bg-slate-950/70">
+      <div id="receipt-modal-body" class="receipt-paper mx-auto"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     KEYBOARD SHORTCUTS MODAL
+     ============================================================ -->
+<dialog id="shortcuts-modal" class="fr-dialog fr-dialog-sm no-print" aria-labelledby="shortcuts-title">
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="shortcuts-title" class="font-heading font-bold text-base text-txt-primary dark:text-txt-primary-dark flex items-center gap-2">
+        <i data-lucide="keyboard" class="w-4 h-4 text-brand-green"></i> Keyboard Shortcuts
+      </h2>
+      <button id="shortcuts-close-btn" type="button" aria-label="Close shortcuts" class="p-1.5 rounded-lg text-txt-muted hover:text-txt-primary dark:hover:text-white min-w-[36px] min-h-[36px] flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <dl class="space-y-2.5 text-xs">
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Switch Scenarios (Normal / Rain / Fuel)</dt><dd class="font-mono"><kbd class="kbd-chip">1</kbd> <kbd class="kbd-chip">2</kbd> <kbd class="kbd-chip">3</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Toggle What-If Sandbox</dt><dd class="font-mono"><kbd class="kbd-chip">S</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Open System Guide &amp; Wizard</dt><dd class="font-mono"><kbd class="kbd-chip">W</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Open Official Dispatch Receipt</dt><dd class="font-mono"><kbd class="kbd-chip">R</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Undo Last Sandbox Edit</dt><dd class="font-mono"><kbd class="kbd-chip">Z</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Stepper Play / Pause (Stepper tab)</dt><dd class="font-mono"><kbd class="kbd-chip">Space</kbd></dd></div>
+      <div class="flex items-center justify-between py-1 border-b border-border/60 dark:border-border-dark"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Stepper Previous / Next Step</dt><dd class="font-mono"><kbd class="kbd-chip">&larr;</kbd> <kbd class="kbd-chip">&rarr;</kbd></dd></div>
+      <div class="flex items-center justify-between py-1"><dt class="text-txt-secondary dark:text-txt-secondary-dark">Show / Close Dialogs</dt><dd class="font-mono"><kbd class="kbd-chip">?</kbd> / <kbd class="kbd-chip">Esc</kbd></dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DEDICATED PRINTABLE A4 DISPATCH MANIFEST SHEET
+     Hidden on screen; becomes the sole rendered document in @media print
+     ============================================================ -->
+<section id="printable-dispatch-receipt" class="printable-receipt-sheet" aria-label="Printable Official Dispatch Manifest"></section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.FARMROUTES_BOOTSTRAP = {{ {'geo': bulawayo_geo, 'scenarios': scenarios, 'defaultScenario': default_scenario} | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/demo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FarmRoutes — Transportation Algorithm for Smallholder Farmers{% endblock %}</title>
+  <meta name="description" content="Applying the Transportation Algorithm to optimize farm-to-market produce routes for smallholder farmers in Bulawayo, Zimbabwe. By Marvellous Chaipa, NUST.">
+
+  <!-- DNS Prefetch & Preconnect for faster tile & CDN loads -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
+  <link rel="dns-prefetch" href="https://a.tile.openstreetmap.org">
+  <link rel="dns-prefetch" href="https://b.tile.openstreetmap.org">
+  <link rel="dns-prefetch" href="https://c.tile.openstreetmap.org">
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+  <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin>
+  <link rel="preconnect" href="https://b.tile.openstreetmap.org" crossorigin>
+  <link rel="preconnect" href="https://c.tile.openstreetmap.org" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas:  { DEFAULT: '#F8FAF9', dark: '#0a0f14' },
+            surface: { DEFAULT: '#FFFFFF', dark: '#141c24' },
+            border:  { DEFAULT: '#E2E8E4', dark: 'rgba(148,163,184,0.12)' },
+            txt: {
+              primary:   { DEFAULT: '#0F1715', dark: '#F1F5F9' },
+              secondary: { DEFAULT: '#33413B', dark: '#CBD5E1' },
+              muted:     { DEFAULT: '#64746B', dark: '#94A3B8' },
+            },
+            brand: {
+              green:   '#1B5E3B',
+              'green-hover': '#2E7D52',
+              'green-tint':  '#E8F5E9',
+              amber:   '#D97706',
+              'amber-hover': '#B45309',
+              'amber-tint':  '#FEF3C7',
+            },
+            cost: {
+              bad:  '#DC2626',
+              good: '#16A34A',
+            },
+          },
+          fontFamily: {
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            body:    ['"Inter"', 'sans-serif'],
+            mono:    ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  {% block head_extra %}{% endblock %}
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Lucide Icons (Vendored locally for zero CDN 404s & offline reliability) -->
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="font-body bg-canvas text-txt-primary dark:bg-canvas-dark dark:text-txt-primary-dark min-h-screen antialiased">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-border dark:bg-slate-950/80 dark:border-border-dark transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2 text-brand-green font-heading font-bold text-xl shrink-0">
+          <img src="{{ url_for('static', filename='images/logo-nav.jpg') }}" alt="FarmRoutes logo" width="32" height="32" class="w-8 h-8 rounded" loading="eager" decoding="async">
+          FarmRoutes
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-1">
+          {% block nav_links %}
+          <a href="/#problem" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Problem</a>
+          <a href="/#mathematics" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Mathematics</a>
+          <a href="/#solution" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Solution</a>
+          <a href="/demo" class="nav-link px-3 py-2 text-sm font-medium text-brand-amber rounded-md hover:bg-brand-amber-tint dark:hover:bg-brand-amber/10 transition-colors">FarmRoutes Tool</a>
+          <a href="/#roadmap" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Roadmap</a>
+          <a href="/#impact" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Impact</a>
+          <a href="/#downloads" class="nav-link px-3 py-2 text-sm font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Downloads</a>
+          {% endblock %}
+        </div>
+
+        <!-- Right: Theme Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2.5 rounded-lg text-txt-secondary dark:text-txt-secondary-dark hover:bg-brand-green-tint dark:hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center">
+            <i data-lucide="sun" id="theme-icon-sun" class="w-5 h-5 hidden"></i>
+            <i data-lucide="moon" id="theme-icon-moon" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-lg text-txt-secondary dark:text-txt-secondary-dark hover:bg-brand-green-tint dark:hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center">
+            <i data-lucide="menu" id="mobile-menu-icon-open" class="w-5 h-5"></i>
+            <i data-lucide="x" id="mobile-menu-icon-close" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-border dark:border-border-dark bg-white/95 dark:bg-slate-950/95 backdrop-blur-md mobile-menu-panel">
+      <div class="px-4 py-3 space-y-1">
+        {% block mobile_nav_links %}
+        <a href="/#problem" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Problem</a>
+        <a href="/#mathematics" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Mathematics</a>
+        <a href="/#solution" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Solution</a>
+        <a href="/demo" class="mobile-nav-link block px-3 py-3 text-base font-medium text-brand-amber rounded-md hover:bg-brand-amber-tint dark:hover:bg-brand-amber/10 transition-colors">FarmRoutes Tool</a>
+        <a href="/#roadmap" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Roadmap</a>
+        <a href="/#impact" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Impact</a>
+        <a href="/#downloads" class="mobile-nav-link block px-3 py-3 text-base font-medium text-txt-secondary dark:text-txt-secondary-dark rounded-md hover:bg-brand-green-tint dark:hover:bg-white/5 hover:text-brand-green transition-colors">Downloads</a>
+        {% endblock %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2 text-brand-green font-heading font-bold text-lg">
+          <img src="{{ url_for('static', filename='images/logo-nav.jpg') }}" alt="FarmRoutes logo" width="24" height="24" class="w-6 h-6 rounded" loading="lazy" decoding="async">
+          FarmRoutes
+        </div>
+        <div class="text-center md:text-right">
+          <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">
+            Marvellous Chaipa &middot; NUST, Bulawayo, Zimbabwe &middot; 2026
+          </p>
+          <p class="text-txt-muted dark:text-txt-muted-dark text-xs mt-1">
+            Built with Python, Flask &amp; Tailwind CSS
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (always loaded) -->
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+
+  <!-- Page-specific scripts -->
+  {% block scripts %}{% endblock %}
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+
+  <!-- Initialize KaTeX auto-render -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ============================================================
+     SECTION 1: HERO
+     ============================================================ -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-canvas dark:bg-canvas-dark bg-route-pattern">
+  <!-- Background Pattern: Connected Dots (Route Motif) -->
+  <svg class="absolute inset-0 w-full h-full opacity-[0.04] dark:opacity-[0.06]" aria-hidden="true">
+    <defs>
+      <pattern id="dot-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <circle cx="20" cy="20" r="1.5" fill="currentColor" class="text-brand-green"/>
+      </pattern>
+      <pattern id="route-lines" width="80" height="80" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="40" x2="40" y2="0" stroke="currentColor" stroke-width="0.5" class="text-brand-green"/>
+        <line x1="40" y1="80" x2="80" y2="40" stroke="currentColor" stroke-width="0.5" class="text-brand-green"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#dot-grid)"/>
+    <rect width="100%" height="100%" fill="url(#route-lines)"/>
+  </svg>
+
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16">
+    <!-- Title -->
+    <h1 class="font-heading font-bold text-5xl sm:text-6xl lg:text-7xl text-brand-green mb-4" data-aos="fade-up">
+      FarmRoutes
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-lg sm:text-xl lg:text-2xl text-txt-secondary dark:text-txt-secondary-dark max-w-3xl mx-auto mb-4 leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+      Applying the Transportation Algorithm to Optimize Farm-to-Market Routes for Smallholder Farmers in Bulawayo, Zimbabwe
+    </p>
+
+    <!-- Author -->
+    <p class="text-txt-muted dark:text-txt-muted-dark text-base mb-10" data-aos="fade-up" data-aos-delay="150">
+      Marvellous Chaipa &mdash; National University of Science and Technology (NUST), Bulawayo
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14" data-aos="fade-up" data-aos-delay="200">
+      <a href="#problem" class="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg font-medium text-base transition-colors shadow-lg shadow-brand-green/20 min-h-[48px]">
+        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+        Explore the Research
+      </a>
+      <a href="/demo" class="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-brand-amber text-brand-amber hover:bg-brand-amber hover:text-white rounded-lg font-medium text-base transition-colors min-h-[48px]">
+        <i data-lucide="route" class="w-5 h-5"></i>
+        Try FarmRoutes Tool
+      </a>
+    </div>
+
+    <!-- Stat Badges -->
+    <div class="flex flex-wrap items-center justify-center gap-3" data-aos="fade-up" data-aos-delay="300">
+      <span class="inline-flex items-center gap-2 px-4 py-2 bg-brand-green-tint dark:bg-brand-green/10 text-brand-green rounded-full text-sm font-medium">
+        <i data-lucide="trending-down" class="w-4 h-4"></i> 15%+ Cost Reduction
+      </span>
+      <span class="inline-flex items-center gap-2 px-4 py-2 bg-brand-amber-tint dark:bg-brand-amber/10 text-brand-amber rounded-full text-sm font-medium">
+        <i data-lucide="git-branch" class="w-4 h-4"></i> 3 Solving Methods
+      </span>
+      <span class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/10 text-blue-700 dark:text-blue-400 rounded-full text-sm font-medium">
+        <i data-lucide="calendar" class="w-4 h-4"></i> 6-Month Study
+      </span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-txt-muted dark:text-txt-muted-dark">
+    <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 2: THE PROBLEM
+     ============================================================ -->
+<section id="problem" class="py-20 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">01</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">
+        The Problem
+      </h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">Why Farmers Lose Money on Transport</p>
+    </div>
+
+    <!-- Two-Column Layout -->
+    <div class="grid lg:grid-cols-2 gap-12 mb-16">
+      <!-- Left: Narrative -->
+      <div data-aos="fade-right">
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-base leading-relaxed mb-4">
+          Smallholder farmers in Zimbabwe face a hidden cost that eats into their income every day: transport decisions made by guesswork, not data.
+        </p>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-base leading-relaxed mb-4">
+          When multiple farms need to deliver produce to multiple markets across Bulawayo, nobody knows the cheapest combination of routes. Farmers choose paths based on habit. They overpay on fuel and time. Perishables spoil during long detours.
+        </p>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-base leading-relaxed mb-4">
+          Middlemen exploit this knowledge gap. Farmers accept low prices at nearby markets just to avoid transport costs they cannot calculate. The result is a cycle of lost income, wasted produce, and missed opportunity.
+        </p>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-base leading-relaxed">
+          The Transportation Algorithm, a proven Operations Research tool, offers a systematic solution. But it has never been adapted for use by smallholder farmers in the Zimbabwean context &mdash; until now.
+        </p>
+      </div>
+
+      <!-- Right: Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-aos="fade-left">
+        <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center">
+          <i data-lucide="package-x" class="w-8 h-8 text-cost-bad mx-auto mb-3"></i>
+          <div class="text-3xl font-heading font-bold text-cost-bad" data-counter="35" data-counter-suffix="%">0%</div>
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1 uppercase tracking-wide">Produce lost in transit</div>
+        </div>
+        <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center">
+          <i data-lucide="route-off" class="w-8 h-8 text-brand-amber mx-auto mb-3"></i>
+          <div class="text-3xl font-heading font-bold text-brand-amber" data-counter="0">0</div>
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1 uppercase tracking-wide">Data-driven routes used</div>
+        </div>
+        <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center">
+          <i data-lucide="users" class="w-8 h-8 text-brand-green mx-auto mb-3"></i>
+          <div class="text-3xl font-heading font-bold text-brand-green" data-counter="1000" data-counter-suffix="+">0+</div>
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1 uppercase tracking-wide">Smallholder farmers affected</div>
+        </div>
+        <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center">
+          <i data-lucide="hand-coins" class="w-8 h-8 text-cost-bad mx-auto mb-3"></i>
+          <div class="text-3xl font-heading font-bold text-cost-bad">$$$</div>
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark mt-1 uppercase tracking-wide">Lost to middlemen yearly</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reality vs Impact Cards -->
+    <h3 class="font-heading font-semibold text-xl text-txt-primary dark:text-txt-primary-dark mb-6" data-aos="fade-up">The Reality vs The Impact</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16" data-aos="fade-up" data-aos-delay="100">
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+        <div class="text-sm font-medium text-cost-bad mb-2">The Reality</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Farmers choose routes based on habit, with no data</p>
+        <div class="border-t border-border dark:border-border-dark my-3"></div>
+        <div class="text-sm font-medium text-brand-amber mb-2">The Impact</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">They overpay on fuel and time</p>
+      </div>
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+        <div class="text-sm font-medium text-cost-bad mb-2">The Reality</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Multiple farms need to deliver to multiple markets</p>
+        <div class="border-t border-border dark:border-border-dark my-3"></div>
+        <div class="text-sm font-medium text-brand-amber mb-2">The Impact</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">No one knows the cheapest combination</p>
+      </div>
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+        <div class="text-sm font-medium text-cost-bad mb-2">The Reality</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Middlemen exploit this knowledge gap</p>
+        <div class="border-t border-border dark:border-border-dark my-3"></div>
+        <div class="text-sm font-medium text-brand-amber mb-2">The Impact</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Farmers accept low prices to avoid transport costs</p>
+      </div>
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-5">
+        <div class="text-sm font-medium text-cost-bad mb-2">The Reality</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Perishables spoil during long detours</p>
+        <div class="border-t border-border dark:border-border-dark my-3"></div>
+        <div class="text-sm font-medium text-brand-amber mb-2">The Impact</div>
+        <p class="text-txt-secondary dark:text-txt-secondary-dark text-sm">Loss of produce equals loss of income</p>
+      </div>
+    </div>
+
+    <!-- Map moved to Demo section to show routes when solving -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 3: THE MATHEMATICS
+     ============================================================ -->
+<section id="mathematics" class="py-20 bg-canvas dark:bg-canvas-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">02</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">The Mathematics</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">The Classic Transportation Problem</p>
+    </div>
+
+    <!-- Math Formulation -->
+    <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 sm:p-8 mb-12" data-aos="fade-up">
+      <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-6">Objective Function</h3>
+      <div class="text-center text-xl mb-8 overflow-x-auto">
+        $$\min Z = \sum_{i=1}^{m} \sum_{j=1}^{n} c_{ij} \cdot x_{ij}$$
+      </div>
+
+      <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-4">Subject to Constraints</h3>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-canvas dark:bg-canvas-dark rounded-lg p-4 border border-border dark:border-border-dark">
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-2">Supply Constraint</div>
+          <div class="text-center overflow-x-auto">$$\sum_{j=1}^{n} x_{ij} = s_i \quad \forall \; i$$</div>
+        </div>
+        <div class="bg-canvas dark:bg-canvas-dark rounded-lg p-4 border border-border dark:border-border-dark">
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-2">Demand Constraint</div>
+          <div class="text-center overflow-x-auto">$$\sum_{i=1}^{m} x_{ij} = d_j \quad \forall \; j$$</div>
+        </div>
+        <div class="bg-canvas dark:bg-canvas-dark rounded-lg p-4 border border-border dark:border-border-dark">
+          <div class="text-xs text-txt-muted dark:text-txt-muted-dark uppercase tracking-wide mb-2">Non-negativity</div>
+          <div class="text-center overflow-x-auto">$$x_{ij} \geq 0$$</div>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 bg-brand-green-tint dark:bg-brand-green/5 rounded-lg border border-brand-green/20">
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">
+          Where \(c_{ij}\) is the cost of transporting one tonne from Farm \(i\) (e.g. Umguza) to Market \(j\) (e.g. Renkini),
+          \(x_{ij}\) is the number of tonnes shipped, \(s_i\) is the supply at Farm \(i\),
+          and \(d_j\) is the demand at Market \(j\).
+        </p>
+      </div>
+    </div>
+
+    <!-- Example Cost Matrix -->
+    <h3 class="font-heading font-semibold text-xl text-txt-primary dark:text-txt-primary-dark mb-4" data-aos="fade-up">Example: Bulawayo Transportation Matrix</h3>
+    <div class="overflow-x-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+      <table class="w-full max-w-2xl mx-auto border-collapse text-center">
+        <thead>
+          <tr class="bg-brand-green text-white">
+            <th class="p-3 font-medium rounded-tl-lg"></th>
+            <th class="p-3 font-medium">Renkini</th>
+            <th class="p-3 font-medium">Emganwini</th>
+            <th class="p-3 font-medium">Makokoba</th>
+            <th class="p-3 font-medium rounded-tr-lg">Supply</th>
+          </tr>
+        </thead>
+        <tbody class="text-txt-secondary dark:text-txt-secondary-dark">
+          <tr class="bg-surface dark:bg-surface-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Umguza</td>
+            <td class="p-3 font-mono">$4</td>
+            <td class="p-3 font-mono">$8</td>
+            <td class="p-3 font-mono">$8</td>
+            <td class="p-3 font-mono font-semibold text-brand-green">120t</td>
+          </tr>
+          <tr class="bg-canvas dark:bg-canvas-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Nyamandlovu</td>
+            <td class="p-3 font-mono">$6</td>
+            <td class="p-3 font-mono">$6</td>
+            <td class="p-3 font-mono">$6</td>
+            <td class="p-3 font-mono font-semibold text-brand-green">100t</td>
+          </tr>
+          <tr class="bg-surface dark:bg-surface-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Esigodini</td>
+            <td class="p-3 font-mono">$5</td>
+            <td class="p-3 font-mono">$7</td>
+            <td class="p-3 font-mono">$5</td>
+            <td class="p-3 font-mono font-semibold text-brand-green">180t</td>
+          </tr>
+          <tr class="bg-brand-amber-tint dark:bg-brand-amber/5">
+            <td class="p-3 font-medium text-brand-amber rounded-bl-lg">Demand</td>
+            <td class="p-3 font-mono font-semibold text-brand-amber">150t</td>
+            <td class="p-3 font-mono font-semibold text-brand-amber">120t</td>
+            <td class="p-3 font-mono font-semibold text-brand-amber">130t</td>
+            <td class="p-3 font-mono text-txt-muted dark:text-txt-muted-dark rounded-br-lg">400t</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-center text-sm text-txt-muted dark:text-txt-muted-dark mt-3">
+        How many tonnes should each farm send to each market to meet all demand at the lowest total transport cost?
+      </p>
+    </div>
+
+    <!-- Three Methods -->
+    <h3 class="font-heading font-semibold text-xl text-txt-primary dark:text-txt-primary-dark mb-6" data-aos="fade-up">Three Solving Methods</h3>
+    <div class="grid sm:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
+          <i data-lucide="corner-right-down" class="w-5 h-5"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">Northwest Corner</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-3">Start at the top-left cell and allocate systematically. Simple starting solution, but ignores costs.</p>
+        <span class="text-xs px-2 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-medium">Step 1: Initial Solution</span>
+      </div>
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 hover:border-brand-green/40 transition-colors">
+        <div class="w-10 h-10 rounded-lg bg-brand-green-tint dark:bg-brand-green/10 flex items-center justify-center text-brand-green mb-4">
+          <i data-lucide="arrow-down-narrow-wide" class="w-5 h-5"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">Least Cost Method</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-3">Always pick the cheapest cell first. Better starting point that considers actual transport costs.</p>
+        <span class="text-xs px-2 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/10 text-brand-green font-medium">Step 2: Smarter Start</span>
+      </div>
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 hover:border-brand-amber/40 transition-colors">
+        <div class="w-10 h-10 rounded-lg bg-brand-amber-tint dark:bg-brand-amber/10 flex items-center justify-center text-brand-amber mb-4">
+          <i data-lucide="target" class="w-5 h-5"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">Vogel's Method (VAM)</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-3">Uses penalty calculations to find the near-optimal or true optimal allocation. The most accurate heuristic.</p>
+        <span class="text-xs px-2 py-1 rounded-full bg-brand-amber-tint dark:bg-brand-amber/10 text-brand-amber font-medium">Step 3: Near-Optimal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 4: THE FARMROUTES SOLUTION
+     ============================================================ -->
+<section id="solution" class="py-20 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark relative overflow-hidden bg-field-pattern">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">03</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">The FarmRoutes Solution</h2>
+    </div>
+
+    <p class="text-txt-secondary dark:text-txt-secondary-dark text-lg max-w-3xl mb-12 leading-relaxed" data-aos="fade-up">
+      FarmRoutes is the tool that takes farm locations, market locations, and transport costs, runs the Transportation Algorithm, and tells farmers:
+      <span class="italic text-brand-green font-medium">"Send 120 tonnes via Route A and 80 tonnes via Route C to minimise your costs."</span>
+    </p>
+
+    <!-- Three Levels -->
+    <div class="relative" data-aos="fade-up" data-aos-delay="100">
+      <!-- Connecting Line -->
+      <div class="hidden sm:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-200 via-brand-green/30 to-brand-amber/30 dark:from-blue-900 dark:via-brand-green/20 dark:to-brand-amber/20 -translate-x-1/2"></div>
+
+      <div class="space-y-8 sm:space-y-12">
+        <!-- Level 1 -->
+        <div class="relative flex flex-col sm:flex-row items-start gap-6">
+          <div class="sm:w-1/2 sm:text-right sm:pr-10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-medium mb-3">Level 1</span>
+            <h4 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-2">Manual Calculation Model</h4>
+            <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">The academic foundation. Collect real data, solve using Northwest Corner and Vogel's methods by hand, and demonstrate cost savings with paper and pencil.</p>
+          </div>
+          <div class="hidden sm:flex absolute left-1/2 top-4 -translate-x-1/2 w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 border-2 border-blue-400 items-center justify-center">
+            <i data-lucide="pencil-ruler" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          </div>
+          <div class="sm:w-1/2 sm:pl-10"></div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="relative flex flex-col sm:flex-row items-start gap-6">
+          <div class="sm:w-1/2 sm:pr-10"></div>
+          <div class="hidden sm:flex absolute left-1/2 top-4 -translate-x-1/2 w-10 h-10 rounded-full bg-brand-green-tint dark:bg-brand-green/20 border-2 border-brand-green items-center justify-center">
+            <i data-lucide="table" class="w-5 h-5 text-brand-green"></i>
+          </div>
+          <div class="sm:w-1/2 sm:pl-10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/10 text-brand-green text-xs font-medium mb-3">Level 2</span>
+            <h4 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-2">Excel Solver Tool</h4>
+            <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">Build a spreadsheet that automates the calculation. Use Excel Solver to run multiple scenarios: normal conditions, rain season, and high fuel costs.</p>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="relative flex flex-col sm:flex-row items-start gap-6">
+          <div class="sm:w-1/2 sm:text-right sm:pr-10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-amber-tint dark:bg-brand-amber/10 text-brand-amber text-xs font-medium mb-3">Level 3</span>
+            <h4 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark mb-2">WhatsApp Prototype</h4>
+            <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">Design a simple alert format for farmers. A farmer sends their location via WhatsApp, gets back the optimal route. Technology that reaches thousands at no extra cost.</p>
+          </div>
+          <div class="hidden sm:flex absolute left-1/2 top-4 -translate-x-1/2 w-10 h-10 rounded-full bg-brand-amber-tint dark:bg-brand-amber/20 border-2 border-brand-amber items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5 text-brand-amber"></i>
+          </div>
+          <div class="sm:w-1/2 sm:pl-10"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 6: RESULTS & SAVINGS
+     Static results summary + measurable indicators from the PDF.
+     ============================================================ -->
+<section id="results" class="py-20 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">04</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">Results and Savings</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">Quantified Impact of Algorithmic Optimization</p>
+    </div>
+
+    <!-- Static Method Comparison Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-aos="fade-up">
+      <!-- NWC -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center relative overflow-hidden">
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-brand-amber-tint dark:bg-brand-amber/10 mx-auto mb-4">
+          <i data-lucide="table" class="w-6 h-6 text-brand-amber"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-sm text-txt-secondary dark:text-txt-secondary-dark uppercase tracking-wide mb-1">North-West Corner</h4>
+        <p class="font-heading font-bold text-3xl text-txt-primary dark:text-txt-primary-dark mb-2">$2,080</p>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-amber-tint dark:bg-brand-amber/10 text-brand-amber text-xs font-medium">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          3% above optimal
+        </span>
+      </div>
+
+      <!-- Least Cost -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center relative overflow-hidden">
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-brand-green-tint dark:bg-brand-green/10 mx-auto mb-4">
+          <i data-lucide="coins" class="w-6 h-6 text-brand-green"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-sm text-txt-secondary dark:text-txt-secondary-dark uppercase tracking-wide mb-1">Least Cost</h4>
+        <p class="font-heading font-bold text-3xl text-txt-primary dark:text-txt-primary-dark mb-2">$2,020</p>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/10 text-brand-green text-xs font-medium">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          Reaches optimal
+        </span>
+      </div>
+
+      <!-- VAM -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 text-center relative overflow-hidden">
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-brand-green-tint dark:bg-brand-green/10 mx-auto mb-4">
+          <i data-lucide="target" class="w-6 h-6 text-brand-green"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-sm text-txt-secondary dark:text-txt-secondary-dark uppercase tracking-wide mb-1">VAM</h4>
+        <p class="font-heading font-bold text-3xl text-txt-primary dark:text-txt-primary-dark mb-2">$2,020</p>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/10 text-brand-green text-xs font-medium">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          Reaches optimal
+        </span>
+      </div>
+
+      <!-- Optimal -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border-2 border-brand-green p-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 px-2.5 py-1 bg-brand-green text-white text-xs font-medium rounded-bl-lg">Best</div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-brand-green-tint dark:bg-brand-green/10 mx-auto mb-4">
+          <i data-lucide="award" class="w-6 h-6 text-brand-green"></i>
+        </div>
+        <h4 class="font-heading font-semibold text-sm text-txt-secondary dark:text-txt-secondary-dark uppercase tracking-wide mb-1">Optimal (MODI)</h4>
+        <p class="font-heading font-bold text-3xl text-brand-green mb-2">$2,020</p>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-green-tint dark:bg-brand-green/10 text-brand-green text-xs font-medium">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          Minimum cost
+        </span>
+      </div>
+    </div>
+
+    <!-- Key Finding + CTA -->
+    <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="flex items-start gap-3">
+        <div class="flex-shrink-0 mt-0.5">
+          <i data-lucide="info" class="w-5 h-5 text-brand-green"></i>
+        </div>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">
+          <span class="font-semibold text-txt-primary dark:text-txt-primary-dark">Key finding:</span>
+          Least Cost and VAM both reach the optimal solution of <span class="font-mono font-semibold text-brand-green">$2,020</span>, while the simpler North-West Corner method costs <span class="font-mono font-semibold text-brand-amber">$60 more</span> (3% above optimal).
+        </p>
+      </div>
+      <a href="/demo" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg font-medium text-sm transition-colors shadow-lg shadow-brand-green/20 whitespace-nowrap min-h-[44px]">
+        <i data-lucide="route" class="w-4 h-4"></i>
+        Try it yourself in the FarmRoutes Tool
+      </a>
+    </div>
+
+    <!-- Measurable Indicators Table -->
+    <h3 class="font-heading font-semibold text-xl text-txt-primary dark:text-txt-primary-dark mb-6" data-aos="fade-up">Measurable Indicators</h3>
+    <div class="overflow-x-auto" data-aos="fade-up" data-aos-delay="100">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="bg-brand-green text-white">
+            <th class="p-3 text-left font-medium rounded-tl-lg">Indicator</th>
+            <th class="p-3 text-left font-medium">Measurement</th>
+            <th class="p-3 text-left font-medium">Target</th>
+            <th class="p-3 text-left font-medium rounded-tr-lg">Source</th>
+          </tr>
+        </thead>
+        <tbody class="text-txt-secondary dark:text-txt-secondary-dark">
+          <tr class="bg-surface dark:bg-surface-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Transport cost reduction</td>
+            <td class="p-3">Percentage savings vs. current routes</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">15%+ reduction</td>
+            <td class="p-3">Algorithm output vs. baseline</td>
+          </tr>
+          <tr class="bg-canvas dark:bg-canvas-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Route efficiency</td>
+            <td class="p-3">Total km/tonne transported</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">Minimized</td>
+            <td class="p-3">GIS mapping + algorithm</td>
+          </tr>
+          <tr class="bg-surface dark:bg-surface-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Post-harvest loss</td>
+            <td class="p-3">% produce spoiled during transport</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">Below 20%</td>
+            <td class="p-3">Farmer survey data</td>
+          </tr>
+          <tr class="bg-canvas dark:bg-canvas-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Farmer income impact</td>
+            <td class="p-3">Change in net income from sales</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">Measurable increase</td>
+            <td class="p-3">Pre/post comparison</td>
+          </tr>
+          <tr class="bg-surface dark:bg-surface-dark border-b border-border dark:border-border-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark">Market access</td>
+            <td class="p-3">Number of markets reachable within budget</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">Expanded reach</td>
+            <td class="p-3">Route analysis</td>
+          </tr>
+          <tr class="bg-canvas dark:bg-canvas-dark">
+            <td class="p-3 font-medium text-txt-primary dark:text-txt-primary-dark rounded-bl-lg">Algorithm adoption</td>
+            <td class="p-3">Willingness to use optimized routes</td>
+            <td class="p-3 font-mono text-brand-green font-semibold">Positive response</td>
+            <td class="p-3 rounded-br-lg">Post-pilot survey</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 7: IMPLEMENTATION ROADMAP
+     6-month timeline from the PDF.
+     ============================================================ -->
+<section id="roadmap" class="py-20 bg-canvas dark:bg-canvas-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">05</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">Implementation Roadmap</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">A 6-Month Research and Development Plan</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Month 1 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-green text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 1
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Literature Review and Problem Formulation</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Study Transportation Algorithm theory</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Review case studies in agricultural logistics</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Define the Bulawayo problem scope</li>
+        </ul>
+      </div>
+
+      <!-- Month 2 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up" data-aos-delay="50">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-green text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 2
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Data Collection</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Design and distribute farmer surveys</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Record transport costs per route</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Map farm and market GPS coordinates</li>
+        </ul>
+      </div>
+
+      <!-- Month 3 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up" data-aos-delay="100">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-amber text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 3
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Model Building</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Construct the cost/supply/demand matrices</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Solve with NWC, Least Cost, VAM by hand</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Verify with Excel Solver</li>
+        </ul>
+      </div>
+
+      <!-- Month 4 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up" data-aos-delay="150">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-amber text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 4
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Analysis and Comparison</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Compare costs across all three methods</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Run sensitivity analysis (rain, fuel scenarios)</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Determine optimal strategy</li>
+        </ul>
+      </div>
+
+      <!-- Month 5 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up" data-aos-delay="200">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 5
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Prototype Development</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Build Excel solver tool for farmers</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Design WhatsApp alert format</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Pilot with selected farming cooperatives</li>
+        </ul>
+      </div>
+
+      <!-- Month 6 -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6 relative" data-aos="fade-up" data-aos-delay="250">
+        <div class="absolute -top-3 left-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
+            <i data-lucide="calendar-days" class="w-3 h-3"></i> Month 6
+          </span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mt-4 mb-3">Report Writing and Presentation</h4>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Compile results and recommendations</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Write final research report</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Present findings to academic panel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 8: SDG ALIGNMENT & IMPACT
+     SDGs 1, 2, 9 + Academic vs Innovation purpose.
+     ============================================================ -->
+<section id="impact" class="py-20 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">06</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">Impact and SDG Alignment</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">How This Research Connects to Global Goals</p>
+    </div>
+
+    <!-- SDG Cards -->
+    <div class="grid sm:grid-cols-3 gap-6 mb-16" data-aos="fade-up" data-aos-delay="100">
+      <!-- SDG 1 -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-4">
+          <span class="font-heading font-bold text-lg">1</span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">No Poverty</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">
+          Reducing transport costs directly increases net income for smallholder farmers, the most vulnerable economic group in rural Zimbabwe. Every dollar saved on logistics is a dollar earned.
+        </p>
+      </div>
+
+      <!-- SDG 2 -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="w-12 h-12 rounded-lg bg-brand-amber-tint dark:bg-brand-amber/10 flex items-center justify-center text-brand-amber mb-4">
+          <span class="font-heading font-bold text-lg">2</span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">Zero Hunger</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">
+          Optimized routes reduce post-harvest losses from spoilage and ensure produce reaches markets while still fresh. More food reaches consumers at lower prices.
+        </p>
+      </div>
+
+      <!-- SDG 9 -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="w-12 h-12 rounded-lg bg-brand-green-tint dark:bg-brand-green/10 flex items-center justify-center text-brand-green mb-4">
+          <span class="font-heading font-bold text-lg">9</span>
+        </div>
+        <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark mb-2">Industry, Innovation and Infrastructure</h4>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark">
+          Applying Operations Research to agricultural logistics bridges the gap between academic theory and practical innovation, building resilient infrastructure for food distribution.
+        </p>
+      </div>
+    </div>
+
+    <!-- Academic vs Innovation -->
+    <h3 class="font-heading font-semibold text-xl text-txt-primary dark:text-txt-primary-dark mb-6" data-aos="fade-up">Dual Purpose: Academic Rigour Meets Real-World Innovation</h3>
+    <div class="grid sm:grid-cols-2 gap-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark">Academic Purpose</h4>
+        </div>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Demonstrate mastery of Operations Research</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Compare NWC, Least Cost, and VAM methods rigorously</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Produce a publishable, peer-reviewable study</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Fulfil NUST academic requirements</li>
+        </ul>
+      </div>
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-brand-green-tint dark:bg-brand-green/10 flex items-center justify-center text-brand-green">
+            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark">Innovation Purpose</h4>
+        </div>
+        <ul class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-2">
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Create a usable tool for real farmers</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Design a WhatsApp-based delivery prototype</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Reduce actual transport costs in Bulawayo</li>
+          <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-brand-green mt-0.5 shrink-0"></i> Scale to other regions across Zimbabwe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 9: DATA COLLECTION
+     Farmer survey + Market observation methodology.
+     ============================================================ -->
+<section id="data" class="py-20 bg-canvas dark:bg-canvas-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">07</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">Data Collection</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">Research Methodology and Instruments</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="100">
+      <!-- Farmer Survey -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg bg-brand-green-tint dark:bg-brand-green/10 flex items-center justify-center text-brand-green">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark">Farmer Survey Questions</h3>
+        </div>
+        <ol class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-3 list-decimal list-inside">
+          <li>What type of produce do you transport most often?</li>
+          <li>Which market(s) do you deliver to, and why?</li>
+          <li>How do you currently decide which route to take?</li>
+          <li>What is your average transport cost per trip (fuel, vehicle hire, tolls)?</li>
+          <li>How much produce (by weight) do you typically lose to spoilage or damage during transport?</li>
+          <li>Would you use an optimized route recommendation if one were available?</li>
+          <li>What is your preferred communication channel (WhatsApp, SMS, voice call)?</li>
+        </ol>
+      </div>
+
+      <!-- Market Observation -->
+      <div class="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg bg-brand-amber-tint dark:bg-brand-amber/10 flex items-center justify-center text-brand-amber">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-txt-primary dark:text-txt-primary-dark">Market Observation Data</h3>
+        </div>
+        <div class="text-sm text-txt-secondary dark:text-txt-secondary-dark space-y-4">
+          <div>
+            <h4 class="font-medium text-txt-primary dark:text-txt-primary-dark mb-1">Data Points Recorded per Market</h4>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> GPS coordinates and physical address</li>
+              <li class="flex items-start gap-2"><i data-lucide="truck" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Road conditions and accessibility rating</li>
+              <li class="flex items-start gap-2"><i data-lucide="clock" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Operating hours and peak delivery windows</li>
+              <li class="flex items-start gap-2"><i data-lucide="scale" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Demand volume by produce type (daily/weekly)</li>
+              <li class="flex items-start gap-2"><i data-lucide="dollar-sign" class="w-4 h-4 text-brand-amber mt-0.5 shrink-0"></i> Current pricing and middleman margins</li>
+            </ul>
+          </div>
+          <div class="p-4 bg-canvas dark:bg-canvas-dark rounded-lg border border-border dark:border-border-dark">
+            <h4 class="font-medium text-txt-primary dark:text-txt-primary-dark mb-1">Research Ethics</h4>
+            <p class="text-xs text-txt-muted dark:text-txt-muted-dark">All data collection follows NUST research ethics guidelines. Farmer participation is voluntary and anonymous. Data is used solely for academic research purposes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 10: DOWNLOADS
+     Buttons to download the PDF report/slides.
+     ============================================================ -->
+<section id="downloads" class="py-20 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12" data-aos="fade-up">
+      <span class="text-brand-amber font-mono text-sm font-medium">08</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-txt-primary dark:text-txt-primary-dark mt-1">Downloads</h2>
+      <p class="text-txt-muted dark:text-txt-muted-dark text-lg mt-2">Project Materials</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
+      <!-- Project Slides PDF -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark">Project Slides</h4>
+            <p class="text-xs text-txt-muted dark:text-txt-muted-dark">PDF, 13 slides</p>
+          </div>
+        </div>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-4 flex-1">
+          The full project presentation covering problem statement, methodology, algorithm walkthrough, and expected outcomes.
+        </p>
+        <a href="{{ url_for('static', filename='downloads/farmroutes-slides.pdf') }}" download class="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg font-medium text-sm transition-colors min-h-[48px]">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Download Slides
+        </a>
+      </div>
+
+      <!-- Source Code -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark">Source Code</h4>
+            <p class="text-xs text-txt-muted dark:text-txt-muted-dark">Python + Flask</p>
+          </div>
+        </div>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-4 flex-1">
+          Complete algorithm implementations (NWC, Least Cost, VAM) with step-by-step logging, automated balancing, and LP solver verification.
+        </p>
+        <div class="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-txt-muted dark:text-txt-muted-dark rounded-lg font-medium text-sm min-h-[48px]">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          Available on request
+        </div>
+      </div>
+
+      <!-- Example Dataset -->
+      <div class="bg-canvas dark:bg-canvas-dark rounded-xl border border-border dark:border-border-dark p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-brand-amber-tint dark:bg-brand-amber/10 flex items-center justify-center text-brand-amber">
+            <i data-lucide="table-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-semibold text-base text-txt-primary dark:text-txt-primary-dark">Example Dataset</h4>
+            <p class="text-xs text-txt-muted dark:text-txt-muted-dark">3 x 3 matrix</p>
+          </div>
+        </div>
+        <p class="text-sm text-txt-secondary dark:text-txt-secondary-dark mb-4 flex-1">
+          The sample cost matrix, supply, and demand data from the Bulawayo region. Try it in the FarmRoutes tool.
+        </p>
+        <a href="/demo" class="inline-flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-brand-amber text-brand-amber hover:bg-brand-amber hover:text-white rounded-lg font-medium text-sm transition-colors min-h-[48px]">
+          <i data-lucide="route" class="w-4 h-4"></i>
+          Open FarmRoutes Tool
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
