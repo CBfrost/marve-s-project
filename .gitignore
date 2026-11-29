@@ -17,6 +17,9 @@ Desktop.ini
 # Logs & local artifacts
 *.log
 .pytest_cache/
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/farmroutes-safe-edit/
 scratch/
 nul
