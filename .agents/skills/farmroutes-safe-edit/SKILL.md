@@ -1,71 +1,70 @@
 ---
 name: farmroutes-safe-edit
 description: >-
-  Safely inspect, edit, extend, and verify the FarmRoutes codebase without breaking
-  existing solver math, UI controls, printable A4 receipts, map overlays, icons, or
-  tests. Use whenever the user asks to change, fix, style, debug, or add features to
-  any file inside FarmRoutes (`app.py`, `algorithms/`, `data/`, `templates/`, `static/`,
-  `tests/`).
+  Master engineering S.O.P. and safe-edit workflow for FarmRoutes. Enforces total context
+  engineering, zero-placeholder complete fixes, rural Zimbabwe 2G/WhatsApp resilience,
+  UX/accessibility parity, NUST Operations Research rigor, and mandatory test verification
+  whenever editing or extending FarmRoutes (`app.py`, `algorithms/`, `data/`, `templates/`,
+  `static/`, `tests/`).
 ---
 
-# FarmRoutes Safe-Edit Workflow
+# FarmRoutes Master Workflow Skill (Safe-Edit S.O.P.)
 
-Use this gated workflow whenever editing any file in the FarmRoutes repository so existing features (algorithms, `/demo` workspace, map corridors, System Guide, Official Dispatch Receipt print sheet, and tests) keep working cleanly.
+Maintain and extend FarmRoutes without breaking working solver math, spatial map corridors, `/demo` controls, System Guide flows, printable A4 manifests, or test suites.
 
-## Reference Contracts
+**Partner Stance:** Act as a frank, rigorous senior full-stack engineer and academic researcher. Push back directly if a requested change breaks mathematical correctness, rural low-bandwidth usability, accessibility, or existing features. Fix root causes cleanly — never apply superficial patches or partial snippets.
 
-Read [references/architecture-contracts.md](references/architecture-contracts.md) before modifying shared IDs, API payloads, scenarios, print styles, or solver return structures.
+## Reference Guides (Load on Demand)
+
+- **System Architecture & Protected Contracts:** [references/architecture-contracts.md](references/architecture-contracts.md)
+- **UX, Rural Zimbabwe & NUST Academic Standards:** [references/ux-and-academic-laws.md](references/ux-and-academic-laws.md)
 
 ---
 
-## Step 1: Locate & Snapshot Baseline
+## Phase 0: Total Context Engineering (Mandatory Before Any Edit)
 
-1. Read only the exact modules relevant to the requested change (avoid guessing file contents).
-2. Check whether existing unit & smoke tests pass **before** making edits:
+No blind edits. Complete these checks before modifying a single line:
+
+1. **Check Repo State:** Run `git status` and `git log -n 5` (if `.git` is present) so you do not undo recent fixes.
+2. **Trace the Full Wire:** Inspect every file connected to the change across all layers (`data/` -> `algorithms/` -> `app.py` JSON -> `templates/` DOM -> `static/js/` listeners -> `static/css/` styles -> `tests/`). Read full functions, never guess IDs, routes, or signatures.
+3. **Run Baseline Health Check:**
    ```bash
    python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py --quick
    ```
-3. Map what could be affected across layers (`algorithms/` -> `app.py` -> `templates/` -> `static/js/` -> `static/css/` -> `tests/`).
+4. **Clarify Ambiguities Early:** If a requirement conflicts with existing solver behavior or another page, stop and confirm intent with the user instead of assuming.
 
 ---
 
-## Step 2: Follow Hard Architectural Invariants
+## Phase 1: Non-Negotiable Coding Laws
 
-1. **Preserve the Two-Page Split:**
-   - `/` (`farmroutes/templates/index.html`) is the academic research showcase — do **not** alter it unless explicitly requested.
-   - `/demo` (`farmroutes/templates/demo.html`) is the interactive spatial dispatch command center.
-2. **Single Source of Truth (`data/`):**
-   - Keep Bulawayo GPS coordinates and distances in `farmroutes/data/bulawayo.py` and seasonal scenarios (`normal`, `rain`, `fuel`) in `farmroutes/data/presets.py`.
-   - Pass data to JS via `window.FARMROUTES_BOOTSTRAP` or `/api/*`; never duplicate scenario costs or farm/market names manually in JS files.
-3. **Never Break Protected IDs or API Contracts:**
-   - Do not rename or delete any DOM ID asserted in `farmroutes/tests/integration_test.py` (listed in [references/architecture-contracts.md](references/architecture-contracts.md)) unless updating both JS listeners and tests intentionally.
-   - Maintain finite checks (`math.isfinite`), `warnings: list[str]` serialization in `Solution.to_dict()`, and clean HTTP `400` JSON errors in `_parse_problem_from_request()`.
-4. **Static Asset Caching, Vendored Icons & Print Safety:**
-   - Load all static JS/CSS/images via Flask `url_for('static', ...)` so `@app.url_defaults` appends `?v=<mtime>` automatically. Never bypass `url_for` with raw unversioned CDN `<script>` tags for core UI dependencies like Lucide.
-   - Icons are served locally from `farmroutes/static/vendor/lucide.min.js`. Use verified Lucide icon names or inline SVG only — **never** add Unicode emojis in UI, code, alerts, or receipts.
-   - Keep printable layout strictly inside `#printable-dispatch-receipt` while wrapping interactive page UI in `#demo-screen-shell.no-print`. Never add `break-inside: avoid` to outer `<section>` elements.
-   - Close open `<dialog>` modals before invoking `window.print()` (see `printOfficialReceipt()` in `demo.js`) so Top Layer backdrops never blank print previews.
-5. **Accessibility & Theme Parity:**
-   - Preserve light mode + `.dark` class overrides on every new UI block, maintain WCAG AA contrast, keep touch targets `>= 44px`, and manage focus / `Escape` cleanly on `<dialog>` elements (never stack a second `<dialog>` over an already open `<dialog>`).
+1. **No Guessing or Fabricating:** Confirm exact symbol names, JSON keys, DOM IDs, and test outputs directly in code and command results.
+2. **No Placeholders or Lazy Truncation:** Never leave `TODO`, `// rest unchanged`, stubbed handlers, or fake/mock route arrays overriding live `/api/solve-all` responses.
+3. **Root-Cause Fixes Only:** Never mask a backend validation or solver bug in frontend UI copy; fix the Python contract cleanly and handle errors gracefully on both ends.
+4. **Preserve Scope & Two-Page Separation:**
+   - `/` (`farmroutes/templates/index.html`) is the academic paper & showcase page (including `UN SDG 1`, `UN SDG 2`, `UN SDG 9` badges). Leave it untouched unless explicitly asked.
+   - `/demo` (`farmroutes/templates/demo.html`) is the interactive Spatial Dispatch Command Center.
+5. **Single Source of Truth (`farmroutes/data/`):**
+   - Coordinates, distances (`DISTANCE_MATRIX`), and seasonal tariffs (`NORMAL_COSTS`, `RAIN_COSTS`, `FUEL_COSTS`, `SCENARIOS`) live exclusively in `data/bulawayo.py` and `data/presets.py`, injected via `window.FARMROUTES_BOOTSTRAP` and `/api/*`. Never duplicate scenario arrays in JavaScript.
+6. **Zero Logic Duplication:** Reuse existing helpers (`_parse_problem_from_request()`, `buildCorridorManifest()`, `buildFarmWhatsAppLines()`, `showToast()`, `showConfirmDialog()`).
 
 ---
 
-## Step 3: Edit Cleanly & Update Tests
+## Phase 2: Architecture, UX & Academic Constraints
 
-1. Keep changes strictly scoped to the user's request; avoid drive-by edits to unrelated pages or files.
-2. Avoid duplicating calculation logic — reuse shared helpers (such as `buildCorridorManifest()` and `buildFarmWhatsAppLines()` in `demo.js`, `_parse_problem_from_request()` in `app.py`).
-3. If adding an API behavior, validation rule, DOM control ID, or icon name:
-   - Add coverage in `farmroutes/tests/test_algorithms.py` and/or `farmroutes/tests/integration_test.py`.
-   - Verify every new `data-lucide="..."` icon exists in `farmroutes/static/vendor/lucide.min.js`.
+When modifying code, enforce all rules from [references/architecture-contracts.md](references/architecture-contracts.md) and [references/ux-and-academic-laws.md](references/ux-and-academic-laws.md):
+
+- **Math & NUST Precision:** Preserve balanced + auto-Dummy handling (`balance()`), step logging order, SciPy HiGHS LP optimality benchmark, `math.isfinite()` validation (`NaN`/`Inf` rejected cleanly with HTTP `400`), zero-total rejection, and `warnings: list[str]`.
+- **Protected IDs & APIs:** Do not break any protected DOM ID or API contract checked by `farmroutes/tests/integration_test.py`.
+- **Rural 2G / Low-RAM Resilience:** Keep `/static/` `?v=<mtime>` versioning (`@app.url_defaults`), vendored `static/vendor/lucide.min.js` icons (zero CDN dependencies for core icons, **zero emojis**), `AbortController` timeouts + retry toasts, debounced Leaflet `tileerror` banners, Chart.js offline fallback, `>= 44x44px` tap targets, and concise WhatsApp Level 3 dispatch text.
+- **UX, Dialog & Print Parity:** Support Light + `.dark` parity, WCAG AA `4.5:1` contrast, keyboard/focus management on `<dialog>` modals (never stack modals on modals), and isolate printing strictly to `#printable-dispatch-receipt` via `@media print` (close open `<dialog>` Top Layer before `window.print()`, never put `break-inside: avoid` on outer `<section>` tags).
 
 ---
 
-## Step 4: Mandatory Verification Gate (Before Replying Done)
+## Phase 3: Implementation & Verification Gate
 
-Run the full verifier script from the repository root (`marve-s-project/` or `farmroutes/`):
-
-```bash
-python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py
-```
-
-If an edit modified `templates/`, `static/`, `app.py`, or `algorithms/`, ensure **every check passes with zero failures** (`UNIT_TESTS`, `FLASK_SMOKE`, `JS_SYNTAX`, `EMOJI_SCAN`, `LUCIDE_ICONS`, and `LIVE_INTEGRATION` if the Flask server is running on port 5000). Report exact counts and file paths observed cleanly to the user.
+1. **Update Tests Alongside Code:** Any new backend validation, endpoint, DOM ID, or Lucide icon must be added to `farmroutes/tests/test_algorithms.py` and/or `farmroutes/tests/integration_test.py`.
+2. **Mandatory Pre-Reply Verification Gate:** After your **final edit**, run:
+   ```bash
+   python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py
+   ```
+   All stages (`UNIT_TESTS`, `FLASK_SMOKE`, `JS_SYNTAX`, `EMOJI_AUDIT`, `LUCIDE_ICONS`, and `LIVE_INTEGRATION` when localhost:5000 is running) must report `PASS` with zero failures. Only cite file paths, symbols, behaviors, and exact counts actually observed after your final edit.
