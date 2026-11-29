@@ -27,9 +27,23 @@ import unittest
 import urllib.request
 
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", ".."))
-FARMROUTES_DIR = os.path.join(REPO_ROOT, "farmroutes")
+def _find_farmroutes_dir() -> str:
+    """Resolve the farmroutes/ directory from CWD, ancestors, or script location."""
+    cwd = os.path.abspath(os.getcwd())
+    candidates = [
+        cwd,
+        os.path.join(cwd, "farmroutes"),
+        os.path.abspath(os.path.join(cwd, "..")),
+        os.path.abspath(os.path.join(cwd, "..", "farmroutes")),
+        os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "farmroutes")),
+    ]
+    for path in candidates:
+        if os.path.isfile(os.path.join(path, "app.py")) and os.path.isdir(os.path.join(path, "algorithms")):
+            return path
+    return candidates[-1]
+
+
+FARMROUTES_DIR = _find_farmroutes_dir()
 
 
 def run_unit_tests() -> tuple[bool, str]:

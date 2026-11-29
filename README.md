@@ -16,10 +16,21 @@ FarmRoutes applies the classical **Transportation Problem** (`Northwest Corner`,
   - Step-by-step Transportation Tableau Animator (`Algorithm Tableau Stepper`)
   - Level 3 WhatsApp Farmer Dispatch Alert generator, Excel CSV export, and printable A4 Official Dispatch Receipt
 
-## Local Setup & Running
+## Easy 1-Command Install (Windows — No Git Required)
+
+Share this single PowerShell line with anyone on Windows (with Python 3 installed) to download/update the project, install Python packages, and install the AI safe-edit skill automatically:
+
+```powershell
+irm https://raw.githubusercontent.com/CBfrost/marve-s-project/main/setup.ps1 | iex
+```
+
+After setup finishes, they can open FarmRoutes anytime simply by **double-clicking `Start FarmRoutes.bat`** in `Desktop\FarmRoutes` (or running `python app.py` inside `farmroutes/`).
+
+## Manual Setup & Running
 
 ```bash
-cd farmroutes
+git clone https://github.com/CBfrost/marve-s-project.git
+cd marve-s-project/farmroutes
 pip install -r requirements.txt
 python app.py
 ```
@@ -36,7 +47,10 @@ python tests/integration_test.py
 
 ## AI Coding Agent Safety Skill
 
-This repository includes a bundled workspace workflow skill ([`.agents/skills/farmroutes-safe-edit/SKILL.md`](.agents/skills/farmroutes-safe-edit/SKILL.md)) and folder pointer ([`farmroutes/AGENTS.md`](farmroutes/AGENTS.md)) so AI coding assistants preserve existing routes, protected DOM IDs, local vendored icons, print sheets, and test coverage before and after edits:
+This repository includes a bundled workspace workflow skill ([`.agents/skills/farmroutes-safe-edit/SKILL.md`](.agents/skills/farmroutes-safe-edit/SKILL.md)) and folder pointer ([`farmroutes/AGENTS.md`](farmroutes/AGENTS.md)) so AI coding assistants preserve existing routes, protected DOM IDs, local vendored icons, print sheets, and test coverage before and after edits.
+
+- **Auto-installed on Windows setup:** Running `setup.ps1` or double-clicking `Start FarmRoutes.bat` copies the skill into `%USERPROFILE%\.agents\skills\farmroutes-safe-edit\`.
+- **Or install via Skills CLI:** `npx skills add CBfrost/marve-s-project@farmroutes-safe-edit -g -y`
 
 ```bash
 python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py
