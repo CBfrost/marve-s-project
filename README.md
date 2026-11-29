@@ -20,7 +20,7 @@ FarmRoutes applies the classical **Transportation Problem** (`Northwest Corner`,
 
 Just double-click these two files in the project folder:
 
-1. **`1-Install-Dependencies.bat`** — Installs `flask`, `numpy`, and `scipy`, copies the AI workflow skill globally, and runs a quick health check.
+1. **`1-Install-Dependencies.bat`** — Installs required Python packages (`flask`, `numpy`, and `scipy`) and runs a quick system check.
 2. **`2-Start-Server.bat`** — Starts the Flask server and opens `http://localhost:5000/demo` automatically in your browser.
 
 ### Or 1-Line PowerShell Installer (Optional)
@@ -48,15 +48,4 @@ Open `http://localhost:5000` (research showcase) or `http://localhost:5000/demo`
 cd farmroutes
 python -m unittest tests.test_algorithms -v
 python tests/integration_test.py
-```
-
-## AI Coding Agent Safety Skill
-
-This repository includes a bundled workspace workflow skill ([`.agents/skills/farmroutes-safe-edit/SKILL.md`](.agents/skills/farmroutes-safe-edit/SKILL.md)) and folder pointer ([`farmroutes/AGENTS.md`](farmroutes/AGENTS.md)) so AI coding assistants preserve existing routes, protected DOM IDs, local vendored icons, print sheets, and test coverage before and after edits.
-
-- **Auto-installed on Windows setup:** Double-clicking `1-Install-Dependencies.bat` or running `setup.ps1` copies the skill into `%USERPROFILE%\.agents\skills\farmroutes-safe-edit\`.
-- **Or install via Skills CLI:** `npx skills add <owner>/<repo>@farmroutes-safe-edit -g -y`
-
-```bash
-python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py
 ```
