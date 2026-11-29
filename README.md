@@ -16,21 +16,26 @@ FarmRoutes applies the classical **Transportation Problem** (`Northwest Corner`,
   - Step-by-step Transportation Tableau Animator (`Algorithm Tableau Stepper`)
   - Level 3 WhatsApp Farmer Dispatch Alert generator, Excel CSV export, and printable A4 Official Dispatch Receipt
 
-## Easy 1-Command Install (Windows — No Git Required)
+## Easy Double-Click Setup (Windows — No Terminal Required)
 
-Share this single PowerShell line with anyone on Windows (with Python 3 installed) to download/update the project, install Python packages, and install the AI safe-edit skill automatically:
+Just double-click these two files in the project folder:
+
+1. **`1-Install-Dependencies.bat`** — Installs `flask`, `numpy`, and `scipy`, copies the AI workflow skill globally, and runs a quick health check.
+2. **`2-Start-Server.bat`** — Starts the Flask server and opens `http://localhost:5000/demo` automatically in your browser.
+
+### Or 1-Line PowerShell Installer (Optional)
+
+Once hosted on any GitHub repository (`<owner>/<repo>`), anyone on Windows can download/update the project and install everything in one command:
 
 ```powershell
-irm https://raw.githubusercontent.com/CBfrost/marve-s-project/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/<owner>/<repo>/main/setup.ps1 | iex
 ```
-
-After setup finishes, they can open FarmRoutes anytime simply by **double-clicking `Start FarmRoutes.bat`** in `Desktop\FarmRoutes` (or running `python app.py` inside `farmroutes/`).
 
 ## Manual Setup & Running
 
 ```bash
-git clone https://github.com/CBfrost/marve-s-project.git
-cd marve-s-project/farmroutes
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>/farmroutes
 pip install -r requirements.txt
 python app.py
 ```
@@ -49,8 +54,8 @@ python tests/integration_test.py
 
 This repository includes a bundled workspace workflow skill ([`.agents/skills/farmroutes-safe-edit/SKILL.md`](.agents/skills/farmroutes-safe-edit/SKILL.md)) and folder pointer ([`farmroutes/AGENTS.md`](farmroutes/AGENTS.md)) so AI coding assistants preserve existing routes, protected DOM IDs, local vendored icons, print sheets, and test coverage before and after edits.
 
-- **Auto-installed on Windows setup:** Running `setup.ps1` or double-clicking `Start FarmRoutes.bat` copies the skill into `%USERPROFILE%\.agents\skills\farmroutes-safe-edit\`.
-- **Or install via Skills CLI:** `npx skills add CBfrost/marve-s-project@farmroutes-safe-edit -g -y`
+- **Auto-installed on Windows setup:** Double-clicking `1-Install-Dependencies.bat` or running `setup.ps1` copies the skill into `%USERPROFILE%\.agents\skills\farmroutes-safe-edit\`.
+- **Or install via Skills CLI:** `npx skills add <owner>/<repo>@farmroutes-safe-edit -g -y`
 
 ```bash
 python .agents/skills/farmroutes-safe-edit/scripts/verify_farmroutes.py

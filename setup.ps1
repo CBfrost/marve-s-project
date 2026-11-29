@@ -3,9 +3,12 @@
     One-step installer / updater for FarmRoutes + the farmroutes-safe-edit AI skill on Windows.
 .USAGE
     Local folder:   powershell -ExecutionPolicy Bypass -File .\setup.ps1
-    Remote / share: irm https://raw.githubusercontent.com/CBfrost/marve-s-project/main/setup.ps1 | iex
+    Custom GitHub:  .\setup.ps1 -Repo "your-username/your-repo"
+    Remote / share: irm https://raw.githubusercontent.com/<owner>/<repo>/main/setup.ps1 | iex
 #>
 param(
+    [string]$Repo = "CBfrost/marve-s-project",
+    [string]$Branch = "main",
     [string]$InstallDir = (Join-Path $env:USERPROFILE "Desktop\FarmRoutes"),
     [switch]$Launch
 )
@@ -31,14 +34,18 @@ if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "farmroutes\app.py"))
     $repoRoot = (Get-Location).Path
     Write-Host "[OK] Using current project folder: $repoRoot" -ForegroundColor Cyan
 } else {
-    $zipUrl = "https://github.com/CBfrost/marve-s-project/archive/refs/heads/main.zip"
-    $tmpZip = Join-Path $env:TEMP "farmroutes-main.zip"
+    $zipUrl = "https://github.com/$Repo/archive/refs/heads/$Branch.zip"
+    $tmpZip = Join-Path $env:TEMP "farmroutes-$Branch.zip"
     $tmpExtract = Join-Path $env:TEMP "farmroutes-extract"
-    Write-Host "Downloading latest FarmRoutes from GitHub..." -ForegroundColor Yellow
+    Write-Host "Downloading FarmRoutes ($Repo@$Branch) from GitHub..." -ForegroundColor Yellow
     Invoke-WebRequest -Uri $zipUrl -OutFile $tmpZip -UseBasicParsing
     if (Test-Path $tmpExtract) { Remove-Item $tmpExtract -Recurse -Force }
     Expand-Archive -Path $tmpZip -DestinationPath $tmpExtract -Force
-    $extractedFolder = Join-Path $tmpExtract "marve-s-project-main"
+    $extractedFolder = (Get-ChildItem -Path $tmpExtract -Directory | Select-Object -First 1).FullName
+    if (-not $extractedFolder) {
+        Write-Host "[ERROR] Downloaded archive was empty or malformed." -ForegroundColor Red
+        exit 1
+    }
     if (Test-Path $InstallDir) {
         $backupMsg = "Updating existing folder at $InstallDir"
         Write-Host $backupMsg -ForegroundColor Yellow
@@ -83,7 +90,7 @@ if (Test-Path $verifier) {
 
 Write-Host ""
 Write-Host "Setup complete!" -ForegroundColor Green
-Write-Host "  Run anytime by double-clicking: $(Join-Path $repoRoot 'Start FarmRoutes.bat')" -ForegroundColor White
+Write-Host "  Run anytime by double-clicking: $(Join-Path $repoRoot '2-Start-Server.bat')" -ForegroundColor White
 Write-Host "  Open in browser: http://localhost:5000/demo" -ForegroundColor White
 
 if ($Launch) {
