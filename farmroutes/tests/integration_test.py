@@ -43,10 +43,10 @@ for sid in ["hero", "problem", "mathematics", "solution", "results", "roadmap", 
     else:
         errors.append(f"T2: MISSING research section #{sid}")
 
-if "Run the algorithm demo above" not in html_home and "$$" in html_home and "\\min Z" in html_home:
-    passes.append("T3: Research page static results + KaTeX equations intact")
+if "Run the algorithm demo above" not in html_home and "$$" in html_home and "\\min Z" in html_home and "UN SDG 1" in html_home and "UN SDG 2" in html_home and "UN SDG 9" in html_home:
+    passes.append("T3: Research page static results, KaTeX equations & UN SDG badges intact")
 else:
-    errors.append("T3: Research page results/KaTeX check failed")
+    errors.append("T3: Research page results/KaTeX/SDG check failed")
 
 # T4: Demo command center loads cleanly
 status, html_demo, _ = get("/demo")
